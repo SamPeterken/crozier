@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crozier Mechanical Study — Anvil-Top Backstop &amp; Hook Design · 1 Dec 2026</title>
+<style>
+  @font-face {
+    font-family: "IM Fell English";
+    src: url("saturday_crozier_assets/fonts/im-fell-english-latin-400-normal.woff2") format("woff2");
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: "IM Fell English";
+    src: url("saturday_crozier_assets/fonts/im-fell-english-latin-400-italic.woff2") format("woff2");
+    font-weight: 400; font-style: italic; font-display: swap;
+  }
+  @font-face {
+    font-family: "IM Fell English SC";
+    src: url("saturday_crozier_assets/fonts/im-fell-english-sc-latin-400-normal.woff2") format("woff2");
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: "Libre Caslon Text";
+    src: url("saturday_crozier_assets/fonts/libre-caslon-text-latin-400-normal.woff2") format("woff2");
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: "Libre Caslon Text";
+    src: url("saturday_crozier_assets/fonts/libre-caslon-text-latin-400-italic.woff2") format("woff2");
+    font-weight: 400; font-style: italic; font-display: swap;
+  }
+  @font-face {
+    font-family: "Libre Caslon Text";
+    src: url("saturday_crozier_assets/fonts/libre-caslon-text-latin-700-normal.woff2") format("woff2");
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: "Familjen Grotesk";
+    src: url("saturday_crozier_assets/fonts/familjen-grotesk-latin-wght-normal.woff2") format("woff2");
+    font-weight: 400 700; font-style: normal; font-display: swap;
+  }
+
+  :root {
+    --paper: #F5F3EE;
+    --card: #FAF9F5;
+    --linen: #EFECE4;
+    --ink: #153450;
+    --ink-body: #24384D;
+    --muted: #58697B;
+    --plate: #143D6B;
+    --moss: #4A6B22;
+    --moss-soft: rgba(74, 107, 34, 0.11);
+    --ochre: #D9AE35;
+    --ochre-soft: rgba(217, 174, 53, 0.17);
+    --amber: #D68A44;
+    --amber-soft: rgba(214, 138, 68, 0.14);
+    --rust: #7A2C18;
+    --rust-soft: rgba(122, 44, 24, 0.11);
+    --rule: rgba(21, 52, 80, 0.14);
+    --rule-strong: rgba(21, 52, 80, 0.30);
+    --serif: "Libre Caslon Text", Georgia, "Times New Roman", serif;
+    --brand: "IM Fell English", Georgia, serif;
+    --sc: "IM Fell English SC", "IM Fell English", Georgia, serif;
+    --sans: "Familjen Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  html[data-theme="print"] {
+    --paper: #102033;
+    --card: #162A42;
+    --linen: #1B334F;
+    --ink: #EFECE4;
+    --ink-body: #DCE4EE;
+    --muted: #9CB0C6;
+    --plate: #8CB6E0;
+    --moss: #8FBC56;
+    --moss-soft: rgba(143, 188, 86, 0.16);
+    --ochre: #E6C35A;
+    --ochre-soft: rgba(230, 195, 90, 0.18);
+    --amber: #E5A260;
+    --amber-soft: rgba(229, 162, 96, 0.17);
+    --rust: #E0826A;
+    --rust-soft: rgba(224, 130, 106, 0.18);
+    --rule: rgba(239, 236, 228, 0.15);
+    --rule-strong: rgba(239, 236, 228, 0.32);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink-body);
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.66;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -2px;
+    background-image: url("saturday_crozier_assets/img/paper_smith.png");
+    background-size: 420px;
+    opacity: 0.22;
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px 72px; position: relative; z-index: 1; }
+  a { color: var(--plate); text-decoration-color: var(--rule-strong); text-underline-offset: 3px; }
+  a:hover { color: var(--rust); }
+
+  abbr[title] {
+    text-decoration: underline dotted var(--muted);
+    text-underline-offset: 3px;
+    cursor: help;
+  }
+
+  /* Masthead */
+  header.masthead { padding: 26px 0 18px; }
+  .mast-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    font-family: var(--sans); font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 14px;
+  }
+  .mast-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--rule-strong); color: var(--ink);
+    font-family: var(--sans); font-weight: 600; font-size: 11.5px; letter-spacing: 0.03em;
+  }
+  .dot-rust { width: 8px; height: 8px; border-radius: 50%; background: var(--rust); display: inline-block; }
+  .dot-moss { width: 8px; height: 8px; border-radius: 50%; background: var(--moss); display: inline-block; }
+  .theme-btn {
+    cursor: pointer; background: var(--card); color: var(--ink); border: 1px solid var(--rule-strong);
+    border-radius: 999px; padding: 4px 12px; font-family: var(--sans); font-size: 11.5px; font-weight: 600;
+  }
+  .theme-btn:hover { background: var(--linen); }
+
+  .mast-title-row {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px;
+    padding-bottom: 14px;
+    border-bottom: 3px solid var(--ink);
+    box-shadow: 0 4px 0 -3px var(--paper), 0 5px 0 -3px var(--ink);
+  }
+  .mast-mark {
+    width: 60px; height: 60px; padding: 6px; background: var(--card);
+    border: 1px solid var(--rule-strong); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mast-mark img { width: 100%; height: 100%; object-fit: contain; }
+  html[data-theme="print"] .mast-mark img { filter: invert(0.92) hue-rotate(180deg); }
+  .mast-title h1 {
+    font-family: var(--brand); font-size: clamp(1.95rem, 4.0vw, 2.75rem);
+    margin: 0; line-height: 1.07; color: var(--ink); font-weight: 400;
+  }
+  .mast-sub {
+    font-family: var(--serif); font-style: italic; color: var(--muted);
+    font-size: 15px; margin-top: 5px;
+  }
+  .mast-meta {
+    text-align: right; font-family: var(--sans); font-size: 12px; color: var(--muted); line-height: 1.45;
+  }
+
+  /* Quick Jump Nav */
+  .jump-bar {
+    display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 6px;
+    font-family: var(--sans); font-size: 12.5px;
+  }
+  .jump-bar a {
+    text-decoration: none; background: var(--card); border: 1px solid var(--rule-strong);
+    color: var(--ink); padding: 4px 11px; border-radius: 999px; font-weight: 600;
+  }
+  .jump-bar a:hover { background: var(--linen); }
+  .jump-bar a.primary-jump { border-color: var(--moss); background: var(--moss-soft); color: var(--moss); }
+
+  /* Verdict Box */
+  .verdict-box {
+    background: var(--card); border: 2px solid var(--plate); border-left: 6px solid var(--moss);
+    border-radius: var(--radius); padding: 18px 22px; margin: 18px 0 24px;
+  }
+  .verdict-box h2 {
+    font-family: var(--sc); font-size: 1.24rem; color: var(--ink); margin: 0 0 10px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    border-bottom: none; padding-bottom: 0;
+  }
+  .verdict-lead {
+    font-size: 16.5px; color: var(--ink); margin: 0 0 12px; line-height: 1.55;
+  }
+  .verdict-list { margin: 8px 0 0; padding-left: 20px; font-family: var(--sans); font-size: 14px; line-height: 1.55; }
+  .verdict-list li { margin-bottom: 7px; }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+    gap: 12px; margin: 16px 0 24px;
+  }
+  .kpi {
+    background: var(--card); border: 1px solid var(--rule-strong); border-radius: var(--radius);
+    padding: 13px 15px;
+  }
+  .kpi-lbl {
+    font-family: var(--sans); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted); font-weight: 700;
+  }
+  .kpi-val {
+    font-family: var(--brand); font-size: 1.52rem; color: var(--ink); line-height: 1.15; margin: 4px 0;
+  }
+  .kpi-note { font-family: var(--sans); font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+
+  .tag {
+    display: inline-block; font-family: var(--sans); font-size: 11px; font-weight: 700;
+    padding: 2px 8px; border-radius: 999px; letter-spacing: 0.03em; vertical-align: middle;
+  }
+  .tag-pass { background: var(--moss-soft); color: var(--moss); border: 1px solid var(--moss); }
+  .tag-fail { background: var(--rust-soft); color: var(--rust); border: 1px solid var(--rust); }
+  .tag-warn { background: var(--ochre-soft); color: var(--rust); border: 1px solid var(--amber); }
+  .tag-proof { background: var(--linen); color: var(--muted); border: 1px dashed var(--rule-strong); text-transform: uppercase; font-size: 10px; }
+  .tag-cat { background: var(--linen); color: var(--plate); border: 1px solid var(--rule-strong); text-transform: uppercase; font-size: 10.5px; }
+
+  /* Sections */
+  section { margin: 36px 0; }
+  section h2 {
+    font-family: var(--brand); font-size: 1.65rem; font-weight: 400; color: var(--ink);
+    margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--rule-strong);
+    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
+  }
+  section h3 {
+    font-family: var(--sc); font-size: 1.14rem; color: var(--ink); margin: 20px 0 8px; font-weight: 400;
+  }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  table {
+    width: 100%; border-collapse: collapse; background: var(--card);
+    border: 1px solid var(--rule-strong); border-radius: var(--radius); overflow: hidden;
+    font-family: var(--sans); font-size: 13.3px;
+  }
+  th {
+    text-align: left; background: var(--linen); color: var(--ink); font-weight: 700;
+    padding: 10px 11px; border-bottom: 2px solid var(--rule-strong); font-size: 11.4px;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  td { padding: 9px 11px; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.48; }
+  tr:last-child td { border-bottom: none; }
+  .num { font-family: var(--mono); font-size: 12.4px; white-space: nowrap; }
+  .win { color: var(--moss); font-weight: 700; }
+  .bad { color: var(--rust); font-weight: 700; }
+  code {
+    font-family: var(--mono); font-size: 12.1px; background: var(--linen);
+    padding: 1px 5px; border-radius: 4px; color: var(--ink);
+  }
+
+  /* Callouts & Cards */
+  .callout {
+    background: var(--linen); border-left: 4px solid var(--amber); border-radius: var(--radius-sm);
+    padding: 13px 16px; font-family: var(--sans); font-size: 14px; line-height: 1.55; margin: 14px 0;
+  }
+  .callout.moss { border-left-color: var(--moss); background: var(--moss-soft); }
+  .callout.plate { border-left-color: var(--plate); }
+  .callout.rust { border-left-color: var(--rust); background: var(--rust-soft); }
+  .callout strong { color: var(--ink); }
+
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; margin: 14px 0; }
+  .card {
+    background: var(--card); border: 1px solid var(--rule-strong); border-radius: var(--radius);
+    padding: 15px 17px; font-family: var(--sans); font-size: 13.8px; line-height: 1.55;
+  }
+  .card h3 { margin-top: 0; }
+  .card ul, .card ol { margin: 8px 0 0; padding-left: 19px; }
+  .card li { margin-bottom: 6px; }
+
+  .blocker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin: 14px 0; }
+  .blocker {
+    background: var(--card); border: 1px solid var(--rust); border-top: 4px solid var(--rust);
+    border-radius: var(--radius); padding: 14px 16px; font-family: var(--sans); font-size: 13.6px; line-height: 1.52;
+  }
+  .blocker h4 {
+    margin: 0 0 6px; font-family: var(--sc); font-size: 1.05rem; color: var(--rust); font-weight: 400;
+  }
+
+  /* Plates */
+  figure.plate {
+    margin: 18px 0; background: var(--card); border: 1px solid var(--rule-strong);
+    border-radius: var(--radius); overflow: hidden;
+  }
+  figure.plate img { width: 100%; height: auto; display: block; background: #F5F3EE; }
+  figure.plate figcaption {
+    padding: 12px 16px; font-family: var(--sans); font-size: 13px; color: var(--ink-body);
+    border-top: 1px solid var(--rule); line-height: 1.5;
+  }
+  figure.plate figcaption strong { font-family: var(--sc); color: var(--ink); font-weight: 400; font-size: 13.6px; }
+
+  /* Glossary */
+  dl.glossary {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px 22px;
+    background: var(--card); border: 1px solid var(--rule-strong); border-radius: var(--radius);
+    padding: 16px 20px; font-family: var(--sans); font-size: 13.3px;
+  }
+  dl.glossary dt { font-weight: 700; color: var(--ink); margin-top: 4px; }
+  dl.glossary dd { margin: 2px 0 8px 0; color: var(--ink-body); line-height: 1.48; }
+
+  footer {
+    margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule-strong);
+    font-family: var(--sans); font-size: 12px; color: var(--muted);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+  @media (max-width: 720px) {
+    .mast-title-row { grid-template-columns: 1fr; }
+    .mast-meta { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="mast-top">
+    <span>Crozier · <em>Filicifraga</em> · Engineering Design Study</span>
+    <div class="mast-controls">
+      <span class="pill"><span class="dot-moss"></span> v2.3 PLA+ Ready Tonight</span>
+      <span class="pill"><span class="dot-rust"></span> Integral v2.4 Hook Failed Layer-2 Audit</span>
+      <button class="theme-btn" id="themeBtn" type="button">Switch to Print (Dark)</button>
+    </div>
+  </div>
+  <div class="mast-title-row">
+    <div class="mast-mark">
+      <img src="saturday_crozier_assets/img/one_detail.svg" alt="Crozier botanical sunprint mark">
+    </div>
+    <div class="mast-title">
+      <h1>The Anvil-Top Backstop &amp; Hook Study</h1>
+      <div class="mast-sub">Can a mechanical lip above Crozier's anvil eliminate overshoot and enable forgiving blind plough-in cutting?</div>
+    </div>
+    <div class="mast-meta">
+      1 December 2026<br>
+      3-Layer Hardware Gate<br>
+      CAD · MuJoCo · UK Botanist · L2 Audit
+    </div>
+  </div>
+
+  <nav class="jump-bar" aria-label="Section links">
+    <a class="primary-jump" href="#verdict">Executive Verdict</a>
+    <a href="#cad">1. CAD Matrix &amp; Fig. 1</a>
+    <a href="#physics">2. MuJoCo Physics &amp; Figs. 2–3</a>
+    <a href="#botanist">3. UK Botanist Field Check</a>
+    <a href="#audit">4. Layer-2 Adversarial Audit</a>
+    <a href="#blueprint">5. Print v2.3 Now vs. Bolted v2.4 Blueprint</a>
+    <a href="#glossary">Glossary</a>
+  </nav>
+</header>
+
+<!-- EXECUTIVE VERDICT -->
+<div class="verdict-box" id="verdict">
+  <h2>
+    <span>Executive Verdict &amp; Decision Gate</span>
+    <span class="tag tag-pass">RECOMMENDATION: PRINT v2.3 PLA+ TONIGHT</span>
+  </h2>
+  <p class="verdict-lead">
+    <strong>Your mechanical instinct is half right and half trapped by hidden real-world constraints.</strong>
+    Adding a straight horizontal backstop finger above the anvil genuinely stops stalks from slipping past the top of the anvil on a deliberate <abbr title="20 millimetres pushed past the normal nominal stopping point">+20 mm</abbr> blind over-push — widening simulated capture by <strong>+20% to +40%</strong>. <em>However</em>, every quick bolt-on or printed integral version fails hard real-world tests — and our independent Layer-2 Adversarial CAD Audit uncovered <strong>4 structural, printability, and razor-safety blockers</strong> that would shatter a <abbr title="Polylactic Acid Plus — stiffer than PETG at room temperature, but softens around 55–60 °C and fractures more brittlely under impact">PLA+</abbr> integral finger in the field.
+  </p>
+  <ul class="verdict-list">
+    <li><strong>Do NOT build a drop-in lip on Cutter v2.3 (Variant A):</strong> To clear the existing moving jaw it shrinks throat height to <code>9.8 mm</code>, steals <code>3.5 mm</code> of anvil pad, rejects <strong>35–55%</strong> of mature June bracken stipes in St Briavels, and actually makes <code>8.5 mm</code> blind capture <strong>worse</strong> than v2.3 (<code>27 mm</code> vs. <code>30 mm</code>).</li>
+    <li><strong>Do NOT build a downward-curved hook (Variant J):</strong> Even a modest <code>3.5 mm</code> downward barb shrinks capture to <code>27 mm</code> (worse than open v2.3), <strong>doubles base pan retract load</strong> (<code>31%</code> vs. <code>10.6%</code>) on a woody hazel sapling, and traps on bramble loops, saplings, and protected wild bluebells.</li>
+    <li><strong>Do NOT print our best integral-finger concept (Variant B-15) as-is:</strong> Even after widening the moving jaw to a <code>15.0 mm</code> throat, Layer-2 audit of the real 3D mesh proved the entire <code>20.1 mm</code> cantilever hangs off a tiny <code>2.1 × 7.9 mm</code> pocket back-wall ligament (snaps at <code>15 N</code>), floats <code>7.3 mm</code> in mid-air above the build plate (scarring the <code>0.975 mm</code> blade clearance), leaves the top <code>2.0 mm</code> of extra pocket with zero anvil backing, and exposes <code>6.8 mm</code> of bare razor edge when closed.</li>
+    <li><strong>Surprise control lesson — torque alone cannot trigger the cut:</strong> In simulation, missing past the open top of v2.3 generated <strong><code>4.2 N</code></strong> of rub load, and jamming outside a finger nose generated <strong><code>4.9–6.8 N</code></strong> — <em>higher</em> than a true seated catch (<code>4.5 N</code>). A backstop widens forgiveness, but wrist-camera seating verification stays mandatory.</li>
+    <li><strong>Best path forward:</strong> Slice and print <strong>Cutter v2.3 tonight in PLA+</strong> (use the <code>.stl</code> files, not the unfused <code>.step</code>!). Validate it with your wrist camera on real celery and dead winter bracken. <em>Only if</em> bench/field runs show top-of-anvil overshoot is still happening should we build <strong>Cutter v2.4 as a bolted sacrificial top-cap bracket</strong> (flat-printed <abbr title="Polyethylene Terephthalate Glycol — tougher and more heat-resistant than PLA+">PETG</abbr> or <code>2 mm</code> bent aluminium bolted onto the <code>Z = 10 mm</code> roof with 2× M3 inserts).</li>
+  </ul>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi">
+    <div class="kpi-lbl">Blind Over-Push Gain <span class="tag tag-proof">Sim</span></div>
+    <div class="kpi-val">+20% to +40%</div>
+    <div class="kpi-note">Variant B-15 widens true pocket capture on +20 mm over-push from 30 mm to 36–42 mm — <em>but</em> extra upper cuts overhang empty air above the anvil (Blocker B3).</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-lbl">Variant A Drop-In Throat</div>
+    <div class="kpi-val" style="color:var(--rust);">9.8 mm · Reject</div>
+    <div class="kpi-note">Too tight for 35–55% of St Briavels June stipes (8–13 mm, oval, leaning) and shrinks 8.5 mm blind capture to 27 mm.</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-lbl">B-15 Root Ligament Stress</div>
+    <div class="kpi-val" style="color:var(--rust);">218.9 MPa peak</div>
+    <div class="kpi-note">Layer-2 mesh check found a <code>2.1 × 7.9 mm</code> rear pocket wall: hits 40 MPa on a 6.5 N twin stem and shatters on a 15–36 N woody stalk.</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-lbl">Servo Torque Ceiling <span class="tag tag-proof">Sim</span></div>
+    <div class="kpi-val">10 / 12 / 14 mm</div>
+    <div class="kpi-note">Max June stipe sliced in 2.4 s: 6.0 V stalls &ge;11 mm · 7.4 V UBEC stalls &ge;13 mm · 12 V servo slices 14 mm cleanly in 1.02 s.</div>
+  </div>
+</div>
+
+<!-- SECTION 1: CAD MATRIX -->
+<section id="cad">
+  <h2><span>1. Six Mechanical Architectures Tested in Exact CAD</span><span class="tag tag-cat">Datum D · Swept Jaw</span></h2>
+  <p>
+    In Cutter v2.3, the replaceable <abbr title="High-Density Polyethylene — chopping-board plastic used as the soft cutting anvil">HDPE</abbr> anvil pad runs from <code>Y = -16.0</code> to <code>-3.0 mm</code> along <code>X = 21.0 mm</code> in <abbr title="Crozier's cutter-head coordinate frame: origin on the jaw pivot, +X forward toward the stem, +Y toward the moving jaw, +Z from drive horn to idler horn">Datum D</abbr>. When the jaw opens to <code>60°</code>, the Stanley 1992 utility blade does not cross the anvil line until <code>Y = +13.4 mm</code>, leaving a <strong><code>16.4 mm</code> open gap</strong> above the anvil where an over-pushed or off-centre stem can slip right past. We evaluated all six physically distinct ways to close or backstop that gap against the exact swept moving-jaw keep-out envelope (<code>q ∈ [-6.5°, +65°]</code> plus <code>0.8 mm</code> clearance).
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Variant</th>
+          <th>Geometry &amp; Throat</th>
+          <th>Moving Jaw / Anvil Impact</th>
+          <th>Printability (A1 Mini PLA+)</th>
+          <th>Wrist-Cam View</th>
+          <th>3-Layer Verdict</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Baseline v2.3</strong><br><span style="color:var(--muted);">Open top, 43° ramp</span></td>
+          <td>Open above <code>Y = -3.0 mm</code><br><code>16.4 mm</code> open gap</td>
+          <td>100% drop-in with existing v2.2 jaw, blade clamp, anvil pad, guard &amp; sheath</td>
+          <td>Prints flat, zero overhangs on anvil/ramp, passes 100% of <code>check_head_v23_ramp.py</code></td>
+          <td class="win">100% Clear</td>
+          <td><span class="tag tag-pass">PRINT TONIGHT</span></td>
+        </tr>
+        <tr>
+          <td><strong>Variant C1</strong><br><span style="color:var(--muted);">Overhead bridge</span></td>
+          <td>Bridge over jaw at <code>Z &gt; 11.5 mm</code></td>
+          <td class="bad">Impossible — moving jaw idler column extends to <code>Z = 42.9 mm</code> at <code>X = 18..21</code></td>
+          <td>N/A (solid collision)</td>
+          <td class="bad">Blocked</td>
+          <td><span class="tag tag-fail">KILLED BY GEOMETRY</span></td>
+        </tr>
+        <tr>
+          <td><strong>Variant A</strong><br><span style="color:var(--muted);">Drop-in L-finger on v2.3</span></td>
+          <td><code>Y ∈ [-6.2, -3.7]</code><br><strong><code>9.8 mm</code> throat</strong></td>
+          <td class="bad">Reuses moving jaw, but steals <code>3.5 mm</code> of HDPE anvil pad just to root the finger</td>
+          <td>Floating 7.3 mm overhang above build plate; tree support scars near blade</td>
+          <td class="bad">Blocks upper anvil (<code>-5 mm</code>)</td>
+          <td><span class="tag tag-fail">REJECT (TOO TIGHT)</span></td>
+        </tr>
+        <tr>
+          <td><strong>Variant B</strong><br><span style="color:var(--muted);">v2.4 L-stop (13 mm)</span></td>
+          <td><code>y_win = +2.5 mm</code><br><code>Y ∈ [-3.0, +0.4]</code><br><strong><code>13.0 mm</code> throat</strong></td>
+          <td>Needs new moving jaw; keeps full <code>13.0 mm</code> HDPE anvil backing (zero anvil-less void!)</td>
+          <td class="bad">Same 7.3 mm overhang &amp; <code>2.1 mm</code> rear pocket wall if printed integrally</td>
+          <td>Casts shadow over <code>Y &gt; -2 mm</code> entry</td>
+          <td><span class="tag tag-warn">HOLD · NEEDS BOLTED BRACKET</span></td>
+        </tr>
+        <tr>
+          <td><strong>Variant B-15</strong><br><span style="color:var(--muted);">v2.4 L-stop (15 mm)</span></td>
+          <td><code>y_win = +3.8 mm</code><br><code>Y ∈ [-1.0, +2.2]</code><br><strong><code>15.0 mm</code> throat</strong></td>
+          <td class="bad">New moving jaw; upper blade clamp drops <strong>-50.5%</strong>; <code>2.0 mm</code> anvil-less void; <code>6.8 mm</code> open razor gap</td>
+          <td class="bad"><code>2.1 × 7.9 mm</code> rear wall snaps at 15 N; <code>7.3 mm</code> overhang scars blade ceiling</td>
+          <td class="bad">Blocks approach zone <code>(35, +3, 0.8)</code></td>
+          <td><span class="tag tag-fail">FAIL L2 AUDIT</span></td>
+        </tr>
+        <tr>
+          <td><strong>Variant J</strong><br><span style="color:var(--muted);">Barbed J-hook</span></td>
+          <td>Variant B + <code>3.5 mm</code> downward barb at nose (<code>X = 30..33</code>)</td>
+          <td>Same jaw change as Variant B + protruding downward hook tip</td>
+          <td class="bad">Same L2 blockers + hook tip snags on every straight retract</td>
+          <td>Blocks upper entry</td>
+          <td><span class="tag tag-fail">REJECT (SNAG TRAP)</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="plate">
+    <img src="anvil_hook_study_assets/fig1_cad_variants_cross_section.png" alt="Datum-D cross sections comparing Cutter v2.3, Variant A, Variant B-15, and Variant J">
+    <figcaption>
+      <strong>Fig. 1 — Exact CAD Datum-D Cross-Sections &amp; Swept Moving-Jaw Keep-Out Envelopes.</strong>
+      All four panels plot the real v2.3 <code>43°</code> ramp, replaceable HDPE anvil pad (blue), open Stanley 1992 blade at <code>60°</code> (grey cone), closed blade cut plane (<code>X = 21 mm</code>), and swept moving-jaw keep-out (dashed). Notice why Variant A (top right) jams <code>12 mm</code> June stipes, why Variant J (bottom right) locks woody saplings on <code>-X</code> retract, and the two Layer-2 structural/cutting blockers highlighted in rust on Variant B-15 (bottom left).
+    </figcaption>
+  </figure>
+</section>
+
+<!-- SECTION 2: MUJOCO PHYSICS -->
+<section id="physics">
+  <h2><span>2. Full-Contact MuJoCo Blind-Plough Physics &amp; Torque Ceiling</span><span class="tag tag-proof">Printer's Proof · MuJoCo Sim</span></h2>
+  <p>
+    To test your exact "just plough within tolerance and cut" hypothesis without touching production repo files, we injected all five concave cutter geometries into MuJoCo's compliant-stem contact simulator and ran <strong>680+ blind open-loop plough episodes</strong> — pushing straight along <code>+X</code> with <strong>zero visual servoing</strong>, including a deliberate <code>+20 mm</code> over-push (<code>x = 560 mm</code> vs. <code>540 mm</code> nominal) across lateral aim errors from <code>Y = -27</code> to <code>+18 mm</code> and four botanical stipe diameters (<code>5.0</code>, <code>8.5</code>, <code>12.0</code>, and <code>14.0 mm</code>).
+  </p>
+
+  <div class="callout plate">
+    <strong>Crucial Physics Catch — True Pocket Seating vs. Outer-Nose Push Artifacts:</strong>
+    Our first raw pass appeared to show Variant A cutting <code>14 mm</code> stems across <code>39 mm</code>! Inspecting exact Datum-D stem coordinates exposed why: MuJoCo's default <code>env.captured()</code> accepts any stem up to <code>X_D = 50 - r</code>, so stems that physically <em>failed</em> to enter the pocket and wedged <strong>ahead of the finger nose</strong> at <code>X_D = 36–39 mm</code> were falsely scored as cuts. Figure 2 separates genuine anvil-pocket seats (<code>X_D &le; 32.5 mm</code>, green ✓) from outer-nose jams (<code>X_D &gt; 35 mm</code>, yellow <strong>!</strong>).
+    <br><br>
+    <em>Audit transparency note:</em> On <code>8.5 mm</code> June stems, offsets <code>Y = -24..-15 mm</code> seated deep in the lower ramp-to-anvil V-cradle at <code>X_D = 29.1–31.1 mm</code> (cutting cleanly on the anvil). Under a stricter <code>X_D &le; 28.75 mm</code> filter, the band reads <code>18 → 24 mm</code> instead of <code>30 → 36 mm</code> — the exact same <strong>+6 mm</strong> upper catch gain (<code>Y = +9, +12 mm</code>). However, as Blocker B3 below proves, those exact extra upper cuts sit at <code>Y_D = -5.2 mm</code>, where the upper <code>2.0 mm</code> of the stem overhangs empty air above the <code>Y = -3.0 mm</code> HDPE anvil!
+  </div>
+
+  <figure class="plate">
+    <img src="anvil_hook_study_assets/fig2_blind_plough_capture_basin.png" alt="Blind plough-in true capture basin across 5 variants and 4 diameters plus servo torque ceiling">
+    <figcaption>
+      <strong>Fig. 2 — Blind Plough-In True Capture Basin (+20 mm Over-Push, Zero Visual Servoing) &amp; Servo Torque Ceiling.</strong>
+      <span class="tag tag-proof">Printer's Proof · MuJoCo Sim</span>
+      Baseline v2.3 hits a clean overshoot cliff above <code>Y = +6 mm</code> (<code>30 mm</code> capture band across all four diameters). Variant A (<code>9.8 mm</code>) adds zero margin on 5/12/14 mm and <em>shrinks</em> <code>8.5 mm</code> to <code>27 mm</code>. Variant J (<code>3.5 mm</code> barb) shrinks every single diameter to <code>27 mm</code> by blocking stems outside the mouth (yellow <strong>!</strong>). Variant B-15 pushes true pocket capture to <code>36–42 mm</code>, while the bottom strip reveals a second practical bottleneck: a <code>15 mm</code> throat is wasted on a <code>6.0 V</code> servo (stalls at <code>11 mm</code>) and marginal at <code>7.4 V</code> (stalls at <code>13 mm</code>) — slicing <code>13–14 mm</code> June stipes requires a <code>12.0 V</code> STS3215-C018.
+    </figcaption>
+  </figure>
+
+  <figure class="plate">
+    <img src="anvil_hook_study_assets/fig3_overshoot_tactile_and_jhook_trap.png" alt="Left: overshoot zone catch mechanics at Y=+9 mm. Right: woody hazel retract pan load comparing L-stop and barbed J-hook">
+    <figcaption>
+      <strong>Fig. 3 — Overshoot Catch Mechanics (Left) vs. Barbed J-Hook Retract-Trap Penalty (Right).</strong>
+      <span class="tag tag-proof">Printer's Proof · MuJoCo Sim</span>
+      <strong>Panel A (<code>Y = +9 mm</code>, 8.5 mm June stipe):</strong> Baseline v2.3 and Variant A let the stem slip behind the anvil (<code>X_D = 18.1 mm</code> → miss), <em>yet rubbing past the head still produces <code>4.2 N</code> of push force</em> — indistinguishable from Variant B-15's seated catch (<code>4.5 N</code>)!
+      <strong>Panel B (<code>Y = +9 mm</code>, rigid 10 mm hazel sapling, abort without cutting):</strong> Straight horizontal L-stop (Variant B-15) releases cleanly along <code>-X</code> with <code>0.0 mm</code> backward drag and <code>10.6%</code> pan load, whereas a <code>3.5 mm</code> downward barb (Variant J) doubles base pan load to <code>31.0%</code>, spikes lift load to <code>-50.6%</code>, pulls the woody sapling <code>-1.6 mm</code> backward, and catches a second time at <code>x = 494 mm</code>.
+    </figcaption>
+  </figure>
+
+  <div class="callout rust">
+    <strong>Key Control Takeaway — "Hit the Hook, Feel the Force, Cut" Does NOT Work Blindly:</strong>
+    Even on Variant B-15, stems arriving slightly too high (<code>Y = +15, +18 mm</code>) jam <em>outside</em> the rounded finger nose at <code>X_D = 37.0 mm</code> while generating <strong><code>4.93–6.75 N</code></strong> — higher than a genuine seated stop (<code>4.50 N</code>). On Baseline v2.3, slipping past the anvil generates <strong><code>4.22–4.49 N</code></strong>. A backstop widens mechanical capture margin, but <strong>force/torque telemetry alone cannot tell a seated stem from an outer-nose bump or a neighbouring frond</strong>. Keep wrist-camera throat confirmation in the cut gate.
+  </div>
+</section>
+
+<!-- SECTION 3: BOTANIST -->
+<section id="botanist">
+  <h2><span>3. Sceptical UK Field Botanist Reality Check</span><span class="tag tag-cat">St Briavels · Wye Valley</span></h2>
+  <p>
+    Before touching CAD, we dispatched an independent UK field botanist &amp; bracken-control ecologist subagent calibrated to Gloucestershire / Wye Valley <em>Pteridium aquilinum</em> stands. Their verdict echoed our simulation — and exposed three outdoor failure modes that no rigid-body simulator shows.
+  </p>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Real Stipe Girth Kills Variant A (9.8 mm)</h3>
+      <ul>
+        <li><strong>June target window (late May – late June):</strong> Wye Valley bracken stipes at <code>25–30 cm</code> cut height have a typical median diameter of <strong><code>8.0–10.5 mm</code></strong>, with lush woodland-edge stands reaching <strong><code>11–13 mm</code></strong> (and <code>14–16 mm</code> near the basal flare).</li>
+        <li><strong>Oval &amp; leaning geometry:</strong> Stipes are fluted/oval (<code>1.15–1.35 : 1</code> cross-section) and routinely lean <code>15–30°</code> on slopes — adding <strong><code>+4–15%</code></strong> to effective horizontal entry width (<code>d / cos θ</code>).</li>
+        <li><strong>Zero squish:</strong> Mature June stipes are armoured by a ring of lignified <abbr title="Woody, thick-walled structural plant cells that give mature bracken stems their tough outer rind">sclerenchyma</abbr>. A <code>9.8 mm</code> throat rejects <strong>35–55%</strong> of June fronds — which represent <strong>over half the stand's biomass</strong> (thick stems feed the rhizome fastest).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Wet Fibre Fouling, Snags &amp; Dense-Cluster Raking</h3>
+      <ul>
+        <li><strong>Never enclose the blade in a narrow slot:</strong> A <code>2.6 mm</code> double-cheek slot around the Stanley blade packs into wet tannin-rich sap + peeled outer sclerenchyma strips + Wye Valley sandstone grit papier-mâché within <strong>20–80 cuts</strong>, jamming the jaw. Any future backstop <em>must</em> stay open on the underside.</li>
+        <li><strong>Barbed J-hooks are unacceptable in UK woodland:</strong> Any downward barb traps on <code>6–15 mm</code> hazel/hawthorn saplings, arcing bramble loops, non-target male/lady fern rosettes, and <abbr title="Protected under Schedule 8 of the Wildlife and Countryside Act 1981 against sale/uprooting">Schedule 8</abbr> wild bluebells.</li>
+        <li><strong>Protruding fingers rake dense stands:</strong> At <code>25–50 fronds/m²</code> (<code>15–20 mm</code> neighbour spacing) or in <code>5–15 cm</code> winter dead-frond litter, a protruding finger buys <em>forward depth</em> forgiveness, not free lateral slop — it can hook a neighbour or lift dead litter into the camera view.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Four Cheap Real-World Validation Tests (Before Designing v2.4)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Test</th><th>How to Run It in St Briavels / Garage</th><th>Pass Gate</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 50-Stipe Calliper Survey</strong></td>
+          <td>Measure 50 standing dead winter bracken stipes at <code>25 cm</code> height across your plot today; multiply dry diameters by <code>1.12–1.15</code> to estimate turgid June width.</td>
+          <td>Confirm true 90th-percentile stipe width (sets whether v2.4 needs <code>13 mm</code> or <code>15 mm</code> throat).</td>
+        </tr>
+        <tr>
+          <td><strong>2. 100-Cut Wet Gritty Fouling Test</strong></td>
+          <td>Cut 100 wet celery stalks wrapped in damp sisal twine + garden grit on v2.3 without cleaning the head.</td>
+          <td>Zero blade binding or anvil-slot packing across all 100 cuts.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Twin-Cluster 20 mm Test</strong></td>
+          <td>Place two upright stalks <code>20 mm</code> apart and run wrist-cam visual-servo approach + cut on v2.3.</td>
+          <td>Clean single-stalk capture without raking the neighbour or overshooting the anvil.</td>
+        </tr>
+        <tr>
+          <td><strong>4. Wye Valley "Nightmare Box"</strong></td>
+          <td>Box with <code>10 cm</code> dead bracken litter + thorny bramble loop + rigid <code>8 mm</code> hazel twig; plough in, abort, and retract straight back.</td>
+          <td><code>20/20</code> clean straight-<code>-X</code> retracts with zero snagging or servo stall.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SECTION 4: LAYER 2 ADVERSARIAL AUDIT -->
+<section id="audit">
+  <h2><span>4. Layer-2 Independent Adversarial CAD, PLA+ &amp; Safety Audit</span><span class="tag tag-fail">VERDICT: FAIL ON B-15 AS PROPOSED</span></h2>
+  <p>
+    Following our mandatory 3-layer hardware gate, a fresh read-only mechanical &amp; robotics safety auditor inspected the real source code (<code>cad/src/head.py</code>, <code>bb/params.py</code>, <code>head_v23_anvil_ramp.py</code>, <code>slice.py</code>) and real exported STL meshes (<code>fixed_v23_ramp.stl</code>, <code>moving.stl</code>, <code>servo_fusion_D.stl</code>). Checking solid volume around the proposed Variant B-15 root uncovered <strong>four hard blocking defects</strong> and <strong>three major design flaws</strong> that our 2D cross-section and MuJoCo sim missed.
+  </p>
+
+  <div class="blocker-grid">
+    <div class="blocker">
+      <h4>Blocker B1 · 2.1 × 7.9 mm Rear Wall Snaps at 15 N</h4>
+      Mesh-volume audit of <code>fixed_v23_ramp.stl</code> around B-15's root found <strong><code>0.0 mm³</code></strong> of plastic below it (<code>Z &lt; 2.1</code>), <strong><code>0.0 mm³</code></strong> behind it (the STS3215 servo case sits at <code>X = 12.36 mm</code>), and <strong><code>0.0 mm³</code></strong> below <code>Y = -3.0</code> across <code>X = 15..21</code> (the empty HDPE anvil pocket!). Worse, <code>head.py:279</code> cuts the anvil pocket to <code>Y = +2.0</code>, amputating the root completely unless edited. Even after fixing that cut, the entire <code>17.45 mm</code> bending lever funnels through one <strong><code>2.1 × 7.9 mm</code></strong> PLA+ ligament (<code>X = 12.9..15.0</code>): hitting <code>39.9 MPa</code> peak on a <code>6.5 N</code> twin stem, <code>92 MPa</code> at <code>15 N</code> (instant brittle snap), and <strong><code>218.9 MPa</code></strong> on a <code>35.7 N</code> hazel clip — shattering the anvil pocket and ejecting the HDPE pad.
+    </div>
+    <div class="blocker">
+      <h4>Blocker B2 · Floating 7.3 mm Mid-Air Overhang</h4>
+      <code>head_fixed_body</code> prints flat on the Bambu Lab A1 Mini build plate at <code>Z_D = -5.2 mm</code>. Because B-15 sits at <code>Z = 2.1..10.0 mm</code> with <code>0.0 mm³</code> beneath it across <code>X = 12.9..33.0</code>, the entire <code>20.1 × 5.2 mm</code> cantilever is a pure <strong><code>90°</code> overhang floating <code>7.3 mm</code> in mid-air</strong>. Auto tree supports must land directly on the <code>Z = 2.1 mm</code> underside facing the Stanley blade top (<code>Z = 1.125 mm</code> — only <strong><code>0.975 mm</code></strong> nominal clearance). Typical PLA+ support scarring (<code>0.3–0.5 mm</code>) plus blade tilt/play (<code>0.5–0.8 mm</code>) wipes out the gap and causes blade-on-PLA scraping.
+    </div>
+    <div class="blocker">
+      <h4>Blocker B3 · 2.0 mm Anvil-Less Cutting Void</h4>
+      The HDPE anvil pad ends at <code>Y = -3.0 mm</code>, yet B-15 raises the pocket roof to <code>Y = -1.0 mm</code> with zero backing material at the blade plane (<code>Z = 0.8 mm</code>) across <code>Y ∈ [-3.0, -1.0]</code>. Auditing every extra upper cut in MuJoCo showed <strong>100% of B-15's added capture gain</strong> (<code>4/15</code> on 5 mm, <code>4/9</code> on 8.5 mm, <code>6/15</code> on 12 &amp; 14 mm) seats with the upper <strong><code>2.0–2.1 mm</code></strong> of the stem (up to <code>41%</code> of a 5 mm crozier!) overhanging empty air! Real fibrous stems fold into that void instead of shearing cleanly; MuJoCo missed it because <code>env.py</code> never checks if an anvil exists at <code>yD</code>.
+    </div>
+    <div class="blocker">
+      <h4>Blocker B4 · 6.8 mm Exposed Razor Edge &amp; Broken Guard</h4>
+      In v2.3, the closed-pose gap between anvil top (<code>-3.0</code>) and moving jaw (<code>-2.0</code>) is just <code>1.0 mm</code>. Shifting <code>y_win → +3.8 mm</code> opens a <strong><code>6.8 mm</code> unshielded slot</strong> (<code>Y ∈ [-3.0, +3.8]</code>) behind and below the closed blade — with <code>1.6 mm</code> (<code>Y = +2.2..+3.8</code>) bare on all three sides (<code>+Z, -Z, -X</code>). Furthermore, the clip-on <code>head_edge_guard</code> (<code>guard_y = -23..-3</code>) leaves <code>6.8 mm</code> of razor edge exposed during maintenance and <strong>collides with B-15</strong> (<code>0.01 mm</code> clearance at <code>q = 20°–50°</code>, failing the <code>&ge; 0.5 mm</code> safety gate).
+    </div>
+  </div>
+
+  <h3>Three Additional Major Findings (Clamping, PLA+ Heat, &amp; Sim Blind Spots)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Finding</th><th>Verified Quantitative Impact</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>M1 · Upper Blade Clamp Collapses -50.5%</strong></td>
+          <td>Pushing <code>y_win</code> to <code>+3.8 mm</code> goes <em>above</em> the top of the Stanley blade's spine (<code>Y = +1.0..+1.6 mm</code>). Upper blade clamp area drops from <code>209.0 → 103.5 mm²</code> (<code>-50.5%</code>), leaving only <code>1.41 mm</code> of overlap at <code>X = 35 mm</code>, shrinking drive-side lug arm width <code>-41%</code> (<code>14.0 → 8.2 mm</code>), and clipping the swept jaw at <code>X = 33, Y = +2.2</code> by <code>0.07 mm</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>M2 · PLA+ Impact Fracture &amp; June Sun Creep</strong></td>
+          <td>Even if Blocker B1 were fixed, a <code>3.2 mm</code> PLA+ finger with a sharp <code>90°</code> inner root hits <code>60.6 MPa</code> on a <code>35.7 N</code> hazel clip (brittle fracture) and <code>102–170 MPa</code> on an arm bump or stone strike. Worse, near PLA+'s <abbr title="Glass-transition temperature — the temperature where rigid plastic turns rubbery and creeps under small loads">glass-transition temperature</abbr> (<code>55–60 °C</code> in direct June sun or a warm car boot), stiffness drops <code>13×</code>, letting the finger droop permanently into the <code>0.975 mm</code> blade clearance.</td>
+        </tr>
+        <tr>
+          <td><strong>M3 · Single-Cheek Tilt, Camera Shadow &amp; Sim Gaps</strong></td>
+          <td>(1) Contacting a stalk at <code>Z = +6.05 mm</code> (<code>+5.25 mm</code> above the blade with <code>7.3 mm</code> open underneath) applies a tipping couple that can tilt soft/leaning stalks below the blade; MuJoCo's rigid <code>240 mm</code> lower stem capsule cannot bend locally. (2) Wrist-camera ray-casting from <code>[5.72, -17.7, 78.06]</code> shows B-15 casts a blind shadow over <code>X ∈ [13.0, 36.7], Y ∈ [-0.7, +4.9]</code> at the blade plane — hiding stems entering the exact overshoot zone <code>(35, +3, 0.8)</code>. (3) The MuJoCo prototype kept v2.3's <code>col_jaw_upper</code> geometry rather than shifting it to <code>y_win = +3.8</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SECTION 5: PRINT TONIGHT + V2.4 BLUEPRINT -->
+<section id="blueprint">
+  <h2><span>5. Action Plan: Print v2.3 Tonight &amp; Blueprint for v2.4 (Only If Needed)</span><span class="tag tag-pass">Zero Wasted Prints</span></h2>
+
+  <div class="two-col">
+    <div class="card" style="border-color:var(--moss); border-top:4px solid var(--moss);">
+      <h3>Tonight: Slice &amp; Print Cutter v2.3 in PLA+</h3>
+      <p style="margin-top:0;">Cutter v2.3 already eliminates the flat <code>11.1 mm</code> front shelf that buckled stalks in Bench Run #36, passes 100% of geometric &amp; safety checks, and bolts directly onto your existing v2.2 moving jaw, clamp plate, Stanley blade, edge guard, and sheath.</p>
+      <ol>
+        <li>Load <strong><code>head_fixed_body_v23_ramp.stl</code></strong> and <strong><code>head_fork_plate_v23_ramp.stl</code></strong> in Bambu Studio (do <strong>not</strong> print the <code>.step</code> — its camera arm did not fuse in OpenCASCADE export!).</li>
+        <li>Print flat on build plate in <strong>PLA+</strong> (<code>0.20 mm</code> layers, 4 perimeters, <code>25–30%</code> gyroid infill; tree supports on build plate only for the camera tower).</li>
+        <li>Keep PLA+ out of hot car boots / midday direct sun while bench-testing, and plan a <strong>PETG or ASA</strong> reprint before June field trials.</li>
+        <li>Run real celery + wrist-camera visual-servo cuts on the bench. Watch specifically whether <em>any</em> stalk actually slides past the top of the anvil (<code>Y &gt; -3 mm</code>) when visual servoing is active.</li>
+      </ol>
+    </div>
+
+    <div class="card" style="border-color:var(--plate); border-top:4px solid var(--plate);">
+      <h3>If Bench Runs Prove You Need a Stop: Bolted v2.4</h3>
+      <p style="margin-top:0;">If real tests show overshoot is a genuine problem, <strong>do not</strong> print an integral floating finger. Build v2.4 with these 5 mandatory Layer-2 fixes:</p>
+      <ol>
+        <li><strong>Bolted sacrificial top-cap bracket:</strong> Replace/extend <code>head_anvil_cap</code> on the <code>Z = 10.0 mm</code> top face using 2× M3 heat-set inserts into solid fixed-body meat (flat-printed PETG/ASA or a <code>2 mm</code> bent aluminium strip). Zero overhangs, clean blade ceiling, bypasses the <code>2.1 mm</code> pocket wall, and swaps in 2 minutes after a stone strike.</li>
+        <li><strong>Full anvil backing (no cutting void):</strong> Either keep the finger underside at <code>Y = -3.0 mm</code> (matching the existing <code>13 mm</code> HDPE pad, Variant B) <em>or</em> lengthen the HDPE pad to <code>Y = -1.0 mm</code>.</li>
+        <li><strong>Protect the upper blade clamp:</strong> Cap <code>y_win &le; +1.0 mm</code> (staying at or below the blade spine!) or redesign upper clamp screw placement so upper clamp area stays <code>&ge; 160 mm²</code>.</li>
+        <li><strong>Full closed razor shielding &amp; guard:</strong> Keep <code>0 mm</code> exposed razor edge at closed pose, lengthen <code>head_edge_guard</code> to cover <code>y_win</code>, and pass <code>check_head.py</code> Sections 8 &amp; 12b (<code>&ge; 0.5 mm</code> clearance from <code>q = 20°</code>).</li>
+        <li><strong>Match servo voltage to throat:</strong> Upgrade to <code>12.0 V</code> STS3215-C018 if you actually want to slice <code>13–14 mm</code> June stipes (<code>7.4 V</code> stalls at <code>13 mm</code>).</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: GLOSSARY -->
+<section id="glossary">
+  <h2><span>6. Plain-English Glossary</span></h2>
+  <dl class="glossary">
+    <div>
+      <dt>Anvil (HDPE Pad)</dt>
+      <dd>The replaceable strip of white chopping-board plastic (High-Density Polyethylene) that sits opposite the razor blade so stalks are sheared cleanly against a soft backing rather than blunting the blade on hard plastic or metal.</dd>
+    </div>
+    <div>
+      <dt>Datum D</dt>
+      <dd>Crozier's cutter-head coordinate frame: origin on the jaw pivot pin, <code>+X</code> pointing straight forward toward the stalk, <code>+Y</code> pointing up toward the moving jaw / anvil top, and <code>+Z</code> pointing upward from the servo drive horn toward the wrist camera.</dd>
+    </div>
+    <div>
+      <dt>Capture Basin / Bandwidth</dt>
+      <dd>The total sideways aim error range (in millimetres) across which the cutter head still successfully guides a stalk onto the anvil and cuts it when ploughing straight forward.</dd>
+    </div>
+    <div>
+      <dt>Single-Cheek Finger</dt>
+      <dd>A backstop finger placed only <em>above</em> the blade slot (<code>Z = 2.1..10.0 mm</code>) with nothing underneath the blade, avoiding a narrow enclosed blade channel that would pack solid with wet bracken fibre and grit.</dd>
+    </div>
+    <div>
+      <dt>PLA+ &amp; Glass-Transition Temperature (T<sub>g</sub>)</dt>
+      <dd>Toughened Polylactic Acid 3D-printing filament. Very stiff and accurate at room temperature (great for bench testing), but softens and permanently droops above <code>55–60 °C</code> (hot summer sun or a parked car) and snaps more brittlely than PETG on hard impacts.</dd>
+    </div>
+    <div>
+      <dt>Printer's Proof (MuJoCo Sim)</dt>
+      <dd>Crozier's house convention marking all simulation charts and numbers clearly so simulated physics are never mistaken for proven outdoor field results.</dd>
+    </div>
+    <div>
+      <dt>Sclerenchyma</dt>
+      <dd>The tough, woody outer fibre ring inside mature June bracken stems. Unlike soft spring shoots, it will not squish through an undersized throat and peels into stringy ribbons that foul enclosed slots.</dd>
+    </div>
+    <div>
+      <dt>3-Layer Hardware Gate</dt>
+      <dd>Crozier's engineering workflow: Layer 1 Builder design/simulation → Layer 2 Independent Adversarial Auditor (fresh reviewer actively trying to break the design on real meshes &amp; physics) → Layer 3 Cheap real-world bench dry-run before full build.</dd>
+    </div>
+  </dl>
+</section>
+
+<footer>
+  <span>Crozier · <em>Filicifraga</em> · Anvil-Top Backstop &amp; Hook Design Study · 1 December 2026</span>
+  <span>Study artifacts archived under <code>runs/2026-12-01/anvil_hook_study/</code> · Zero production CAD or sim files modified</span>
+</footer>
+
+</div>
+<script>
+  const btn = document.getElementById("themeBtn");
+  const root = document.documentElement;
+  btn.addEventListener("click", () => {
+    const isPrint = root.getAttribute("data-theme") === "print";
+    root.setAttribute("data-theme", isPrint ? "paper" : "print");
+    btn.textContent = isPrint ? "Switch to Print (Dark)" : "Switch to Paper (Light)";
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+{
+  "stops": [
+    {
+      "id": "gallery",
+      "file": "tour_01_gallery.mp3",
+      "title": "Welcome & Botanical Gallery",
+      "room": "Botanical Gallery",
+      "durationSec": 21.88,
+      "captions": [
+        {
+          "startSec": 0.0,
+          "endSec": 4.22,
+          "text": "Welcome to Crozier headquarters in St Briavels, Gloucestershire."
+        },
+        {
+          "startSec": 4.22,
+          "endSec": 10.39,
+          "text": "Crozier is a small, open-source autonomous robot cutting invasive bracken mechanically,"
+        },
+        {
+          "startSec": 10.39,
+          "endSec": 13.97,
+          "text": "without herbicides, so woodland wildflowers return."
+        },
+        {
+          "startSec": 13.97,
+          "endSec": 20.03,
+          "text": "Beside us stand Crozier No. 1, the latest cutter head ramp, and our plywood prototype."
+        },
+        {
+          "startSec": 20.03,
+          "endSec": 21.88,
+          "text": "Follow me into the studio."
+        }
+      ]
+    },
+    {
+      "id": "studio",
+      "file": "tour_02_studio.mp3",
+      "title": "Foundry Studio & Agent Workroom",
+      "room": "Foundry Studio",
+      "durationSec": 21.44,
+      "captions": [
+        {
+          "startSec": 0.0,
+          "endSec": 4.88,
+          "text": "Welcome to the Foundry Studio, our timber-and-steel workroom."
+        },
+        {
+          "startSec": 4.88,
+          "endSec": 12.64,
+          "text": "Here, mechanical design, computer vision, hardware electronics, and field-ecology engineering all come together."
+        },
+        {
+          "startSec": 12.64,
+          "endSec": 16.9,
+          "text": "Each desk tackles a different piece of getting a compact outdoor robot"
+        },
+        {
+          "startSec": 16.9,
+          "endSec": 21.44,
+          "text": "safely from bench prototype out onto real bracken slopes."
+        }
+      ]
+    },
+    {
+      "id": "fab",
+      "file": "tour_03_fab.mp3",
+      "title": "Fabrication Bay & Celery Cutting Rig",
+      "room": "The Fabrication Bay",
+      "durationSec": 22.52,
+      "captions": [
+        {
+          "startSec": 0.0,
+          "endSec": 2.41,
+          "text": "Welcome to the Fabrication Bay."
+        },
+        {
+          "startSec": 2.41,
+          "endSec": 9.31,
+          "text": "On the bench sits our SO-101 robot arm beside the live 3D Celery Cutting Trial Rig."
+        },
+        {
+          "startSec": 9.31,
+          "endSec": 14.2,
+          "text": "Before taking blades onto steep Wye Valley hillsides,"
+        },
+        {
+          "startSec": 14.2,
+          "endSec": 19.65,
+          "text": "we test arm reach, vision guidance, and cutting motions safely indoors on celery stalks first."
+        },
+        {
+          "startSec": 19.65,
+          "endSec": 22.52,
+          "text": "Feel free to click the rig later for a closer look."
+        }
+      ]
+    },
+    {
+      "id": "garden",
+      "file": "tour_04_garden.mp3",
+      "title": "Glass Conservatory & Meadow Terrace",
+      "room": "Meadow Terrace",
+      "durationSec": 20.68,
+      "captions": [
+        {
+          "startSec": 0.0,
+          "endSec": 3.46,
+          "text": "Out through the Glass Conservatory lies our Meadow Terrace."
+        },
+        {
+          "startSec": 3.46,
+          "endSec": 9.73,
+          "text": "Across the Cotswold meadow, two autonomous Crozier rovers are cutting fresh bracken fronds."
+        },
+        {
+          "startSec": 9.73,
+          "endSec": 15.07,
+          "text": "Bruising and cutting at the right point in the growing season weakens the underground root network,"
+        },
+        {
+          "startSec": 15.07,
+          "endSec": 20.68,
+          "text": "letting bluebells, foxgloves, and native meadow flora bounce back without chemicals."
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "file": "tour_05_library.mp3",
+      "title": "Crozier Library & Reading Table",
+      "room": "Crozier Library",
+      "durationSec": 22.44,
+      "captions": [
+        {
+          "startSec": 0.0,
+          "endSec": 4.1,
+          "text": "Back inside now, beneath the skylights of the Crozier Library."
+        },
+        {
+          "startSec": 4.1,
+          "endSec": 9.34,
+          "text": "Here on the oak Reading Table, you will find our illustrated Crozier Editions:"
+        },
+        {
+          "startSec": 9.34,
+          "endSec": 15.78,
+          "text": "newspaper-style engineering updates, build notes, and candid field reports from the hills."
+        },
+        {
+          "startSec": 15.78,
+          "endSec": 22.44,
+          "text": "Everything is laid out for browsing, so do open any edition and read directly whenever curiosity strikes."
+        }
+      ]
+    },
+    {
+      "id": "snug",
+      "file": "tour_06_snug.mp3",
+      "title": "Walnut Screening Snug",
+      "room": "Walnut Screening Snug",
+      "durationSec": 22.96,
+      "captions": [
+        {
+          "startSec": 0.0,
+          "endSec": 3.09,
+          "text": "Finally, the Walnut Screening Snug."
+        },
+        {
+          "startSec": 3.09,
+          "endSec": 9.27,
+          "text": "Do take a seat on the Chesterfield sofa, facing the Barn television and Walnut Wireless radio."
+        },
+        {
+          "startSec": 9.27,
+          "endSec": 14.48,
+          "text": "Here we review trial footage, visual inspections, and audio briefings."
+        },
+        {
+          "startSec": 14.48,
+          "endSec": 19.01,
+          "text": "Stay seated to watch, or stand up and explore the barn freely —"
+        },
+        {
+          "startSec": 19.01,
+          "endSec": 22.96,
+          "text": "the Helper is always nearby should you fancy another tour."
+        }
+      ]
+    }
+  ]
+}

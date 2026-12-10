@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>window.CROZIER_PUBLIC_MODE = true;</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crozier · Cotswold Barn HQ</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1612'/%3E%3Cpath d='M34 52V28c0-9 6-14 11-14 4 0 7 3 7 7s-3 6-6 6-5-2-5-5' fill='none' stroke='%23d4a33b' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='40' r='5' fill='%238ba870'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./vendor/xterm/xterm.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Full-bleed live 3D Cotswold Barn canvas -->
+  <canvas id="viewport" aria-label="Crozier Cotswold Barn 3D Office"></canvas>
+
+  <!-- Minimal center dot shown only in optional FPS PointerLock mode -->
+  <div id="fps-reticle" class="fps-reticle" aria-hidden="true"></div>
+
+  <!-- Ultra-clean Top Bar -->
+  <header class="hud-top">
+    <div class="brand-pill glass-pill" id="brand-pill" title="Crozier · Filicifraga · St Briavels">
+      <span class="brand-mark-wrap" aria-hidden="true">
+        <img id="brand-mark-img" alt="" />
+      </span>
+      <span class="brand-name">Crozier</span>
+      <span class="brand-sep" aria-hidden="true">·</span>
+      <span class="brand-sub">Cotswold Barn HQ</span>
+    </div>
+
+    <div class="hud-actions">
+      <button type="button" id="intray-pill" class="glass-pill intray-pill" hidden title="Inbox · Unread agent messages & deliverables">
+        <span class="gp-badge gp-dpad">↑</span>
+        <svg class="hud-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
+        <span class="intray-dot" aria-hidden="true"></span>
+        <span id="intray-pill-label">Inbox</span>
+      </button>
+
+      <button type="button" id="tour-pill" class="glass-pill tour-pill" title="Guided Facility Tour · Personal Helper walks you through all 6 spaces">
+        <svg class="hud-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        <span id="tour-pill-label">Guided Tour</span>
+      </button>
+
+      <button type="button" id="radio-pill" class="glass-pill radio-pill" hidden title="Radio 4 · Spoken audio debriefs">
+        <span class="gp-badge gp-dpad">→</span>
+        <svg class="hud-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+        <span id="radio-pill-label" class="music-label">Radio 4</span>
+      </button>
+
+      <button type="button" id="mood-pill" class="glass-pill mood-pill" title="Wye Valley Atmosphere · Click or press [M] to cycle">
+        <span id="mood-pill-icon" class="mood-ico" aria-hidden="true">☀</span>
+        <span id="mood-pill-label" class="music-label">Morning</span>
+      </button>
+
+      <button type="button" id="music-pill" class="glass-pill music-pill" title="Music · Ambient barn LPs">
+        <span class="gp-badge gp-dpad">↓</span>
+        <span class="music-disc" aria-hidden="true"></span>
+        <span id="music-pill-label" class="music-label">Music</span>
+      </button>
+
+      <button type="button" id="chat-toggle-btn" class="glass-pill chat-pill" aria-expanded="false" aria-controls="chat-overlay">
+        <span class="gp-badge gp-y">Y</span>
+        <svg class="hud-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span class="chat-pill-dot" aria-hidden="true"></span>
+        <span>Chat</span>
+        <kbd class="kb-only-hint">/</kbd>
+      </button>
+
+      <button type="button" id="folio-pill" class="glass-pill folio-pill" aria-expanded="false" aria-controls="field-folio" title="Open Menu (Menu ☰)">
+        <span class="gp-badge gp-sys">☰</span>
+        <span>Menu</span>
+      </button>
+
+      <button type="button" id="help-btn" class="glass-pill icon-pill kb-only-pill" aria-expanded="false" aria-controls="help-popover" aria-label="Controls and shortcuts">?</button>
+    </div>
+  </header>
+
+  <!-- Subtle non-blocking Controls Popover -->
+  <section id="help-popover" class="glass-popover help-popover" hidden aria-label="Controls">
+    <div class="popover-head">
+      <span class="popover-title">Barn Controls</span>
+      <button type="button" class="mini-close" data-close-help aria-label="Close help">×</button>
+    </div>
+    <ul class="help-list">
+      <li><kbd>W A S D</kbd> or <kbd>Arrows</kbd> <span>Walk (<kbd>Shift</kbd> sprint · <kbd>Space</kbd> jump)</span></li>
+      <li><kbd>Drag</kbd> <span>Look around freely</span></li>
+      <li><kbd>Click</kbd> / <kbd>E</kbd> <span>Interact with TV, books, table, NPCs</span></li>
+      <li><kbd>H</kbd> <span>Summon Main Personal Helper</span></li>
+      <li class="local-only-control"><kbd>/</kbd> or <kbd>Tab</kbd> <span>Open translucent live agy chat</span></li>
+      <li class="local-only-control"><kbd>S</kbd> <span>Toggle Split-View (Viewer + live agy side-by-side)</span></li>
+      <li class="local-only-control"><kbd>P</kbd> <span>Snap 3D POV screenshot + coordinates straight into agy</span></li>
+      <li><kbd>1</kbd>–<kbd>7</kbd> <span>Smooth glide between rooms &amp; garden</span></li>
+      <li><kbd>M</kbd> <span>Cycle Wye Valley Atmosphere (Morning · Mist · Dusk · Rain)</span></li>
+      <li><kbd>Esc</kbd> <span>Close reader, card, or chat</span></li>
+    </ul>
+    <div class="help-divider"></div>
+    <div class="help-row">
+      <div class="help-row-copy">
+        <strong>FPS Mouse Look</strong>
+        <span>Optional pointer-lock walk (<kbd>F</kbd>)</span>
+      </div>
+      <button type="button" id="fps-toggle-btn" class="chip-btn" aria-pressed="false">Off</button>
+    </div>
+    <div class="help-row help-row-graphics">
+      <div class="help-row-copy">
+        <strong>Graphics</strong>
+        <span id="graphics-mode-desc">Selective filmic bloom &amp; studio colour grade</span>
+      </div>
+      <div class="gfx-seg" id="graphics-quality-group" role="radiogroup" aria-label="Graphics quality">
+        <button type="button" class="gfx-seg-btn" data-gfx-mode="performance" role="radio" aria-checked="false">Performance</button>
+        <button type="button" class="gfx-seg-btn" data-gfx-mode="balanced" role="radio" aria-checked="false">Balanced</button>
+        <button type="button" class="gfx-seg-btn is-active" data-gfx-mode="studio" role="radio" aria-checked="true">Studio</button>
+      </div>
+    </div>
+    <div class="help-row help-row-graphics">
+      <div class="help-row-copy">
+        <strong>Wye Valley Atmosphere <kbd>M</kbd></strong>
+        <span id="atmosphere-mode-desc">Warm raking Cotswold dawn light &amp; butterflies</span>
+      </div>
+      <div class="gfx-seg mood-seg" id="atmosphere-mood-group" role="radiogroup" aria-label="Wye Valley atmosphere">
+        <button type="button" class="gfx-seg-btn mood-seg-btn is-active" data-mood="morning" role="radio" aria-checked="true">Morning</button>
+        <button type="button" class="gfx-seg-btn mood-seg-btn" data-mood="mist" role="radio" aria-checked="false">Mist</button>
+        <button type="button" class="gfx-seg-btn mood-seg-btn" data-mood="dusk" role="radio" aria-checked="false">Dusk</button>
+        <button type="button" class="gfx-seg-btn mood-seg-btn" data-mood="rain" role="radio" aria-checked="false">Rain</button>
+      </div>
+    </div>
+    <div class="help-row help-row-soundscape">
+      <div class="help-row-copy">
+        <strong>Barn Soundscape</strong>
+        <span id="soundscape-desc">Wye birdsong, footsteps &amp; room acoustics</span>
+      </div>
+      <div class="soundscape-controls">
+        <input type="range" id="soundscape-vol-slider" class="soundscape-slider" min="0" max="100" value="65" aria-label="Soundscape volume" />
+        <button type="button" id="soundscape-toggle-btn" class="chip-btn" aria-pressed="true">On</button>
+      </div>
+    </div>
+    <div class="help-gamepad">
+      <div class="help-gp-group">
+        <strong>Xbox · Global &amp; Explore:</strong>
+        <kbd>☰ Menu</kbd> <strong>Field Folio</strong> (Desk · Rooms · Threads · Controls) · <kbd>⧉ View</kbd> <strong>POV Shot → agy</strong> · <kbd>Y</kbd> Chat / Split-View · <kbd>RT</kbd> Voice (<kbd>F5</kbd>) · <kbd>LS</kbd> walk (<kbd>LT</kbd>/<kbd>L3</kbd> sprint) · <kbd>RS</kbd> look · <kbd>A</kbd> interact / jump · <kbd>R3</kbd> jump · <kbd>X</kbd> summon helper · <kbd>LB/RB</kbd> rooms · <kbd>D-Pad</kbd> ↑ In-Tray / → Radio 4 / ↓ Vinyl / ← Library or Tour
+      </div>
+      <div class="help-gp-group">
+        <strong>Xbox · Live agy Chat &amp; Voice:</strong>
+        <kbd>RT</kbd> start/stop voice · <kbd>A</kbd> Send (or <strong>Stop &amp; Send</strong> voice) · <kbd>B</kbd> <strong>Discard Voice</strong> when recording, else exit split / hide chat · <kbd>LB/RB</kbd> switch threads · <kbd>☰ Menu</kbd> Threads tab (+New, Close, Hold <kbd>A</kbd> 0.8s Interrupt) · <kbd>⧉ View</kbd> stage latest file link · <kbd>X</kbd> room context · <kbd>RS</kbd> scroll (<kbd>R3</kbd> jump bottom)
+      </div>
+      <div class="help-gp-group">
+        <strong>Xbox · Viewers (Reader, TV, Crit Wall, 3D Plinth):</strong>
+        <kbd>Y</kbd> Split-View · <kbd>☰ Menu</kbd> pinned Viewer Tools · <kbd>⧉ View</kbd> Send/Quote/Frame/Pin → agy · <kbd>LB/RB</kbd> prev/next item · <kbd>A</kbd> Radio 4 / Play / Loupe-AB / 3D Pin · <kbd>X</kbd> secondary · <kbd>R3</kbd> Zoom / 3D Explode · <kbd>B</kbd> close
+      </div>
+    </div>
+  </section>
+
+  <!-- Gentle non-blocking Toast Stack (top-centre) -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Optional Agent-Cued Show & Tell Walkthrough Pill (top-centre below toasts) -->
+  <div id="stage-pill" class="stage-pill" hidden role="region" aria-label="Show and Tell Walkthrough"></div>
+
+  <!-- Hover / Aim Interact Prompt -->
+  <div id="hover-prompt" class="hover-prompt" hidden></div>
+
+  <!-- Tiny Unobtrusive Seated Hint Pill -->
+  <button type="button" id="seated-hint" class="seated-hint" hidden title="Click or press Space / E / move to stand up"></button>
+
+  <!-- Non-blocking Contextual Floating Dock (bottom-left: TV Remote, Edition Card, Deck) -->
+  <div id="context-dock" class="context-dock" aria-live="polite"></div>
+
+  <!-- Compact 5-Room Quick Glide Bar (bottom-centre) -->
+  <nav class="hud-landmarks" aria-label="Crozier House rooms">
+    <span class="gp-badge gp-bumper" aria-hidden="true">LB</span>
+    <button type="button" class="landmark-pill is-active" data-landmark="gallery">
+      <kbd>1</kbd><span>Gallery</span>
+    </button>
+    <button type="button" class="landmark-pill" data-landmark="snug">
+      <kbd>2</kbd><span>Screening Snug</span>
+    </button>
+    <button type="button" class="landmark-pill" data-landmark="library">
+      <kbd>3</kbd><span>Library</span>
+    </button>
+    <button type="button" class="landmark-pill" data-landmark="studio">
+      <kbd>4</kbd><span>Foundry Studio</span>
+    </button>
+    <button type="button" class="landmark-pill" data-landmark="conservatory">
+      <kbd>5</kbd><span>Conservatory</span>
+    </button>
+    <button type="button" class="landmark-pill" data-landmark="fabrication">
+      <kbd>6</kbd><span>Fabrication</span>
+    </button>
+    <button type="button" class="landmark-pill" data-landmark="garden">
+      <kbd>7</kbd><span>Garden</span>
+    </button>
+    <span class="gp-badge gp-bumper" aria-hidden="true">RB</span>
+  </nav>
+
+  <!-- Quiet Explore-Only Gamepad Micro-Hints (bottom-left) -->
+  <div id="explore-gp-hints" class="explore-gp-hints" aria-hidden="true">
+    <span><span class="gp-badge gp-sys">☰</span> Menu</span>
+    <span><span class="gp-badge gp-sys">⧉</span> POV Shot</span>
+    <span><span class="gp-badge gp-rt">RT</span> Voice</span>
+    <span><span class="gp-badge gp-x">X</span> Helper</span>
+  </div>
+
+  <!-- Quiet Explore-Only D-Pad Compass Cross (bottom-right) -->
+  <aside id="dpad-compass" class="dpad-compass" aria-label="D-Pad Quick-Draw Compass">
+    <button type="button" id="dpad-intray-btn" class="dpad-petal up" data-dpad="up" title="Inbox · Unread Messages (D-Pad ↑)">
+      <span class="dpad-arrow">↑</span>
+      <svg class="dpad-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
+      <span>Inbox</span><span id="dpad-intray-count" class="dpad-count" hidden>0</span>
+    </button>
+    <button type="button" id="dpad-left-btn" class="dpad-petal left" data-dpad="left" title="Library / Tour (D-Pad ←)">
+      <span class="dpad-arrow">←</span>
+      <svg class="dpad-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span id="dpad-left-label">Library</span>
+    </button>
+    <span class="dpad-hub" aria-hidden="true">+</span>
+    <button type="button" id="dpad-radio-btn" class="dpad-petal right" data-dpad="right" title="Radio 4 · Audio Debriefs (D-Pad →)">
+      <span class="dpad-arrow">→</span>
+      <svg class="dpad-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><circle cx="12" cy="12" r="2"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+      <span>Radio</span><span id="dpad-radio-dot" class="dpad-dot" hidden></span>
+    </button>
+    <button type="button" id="dpad-vinyl-btn" class="dpad-petal down" data-dpad="down" title="Music · Ambient Vinyl (D-Pad ↓)">
+      <span class="dpad-arrow">↓</span>
+      <svg class="dpad-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span>Music</span><span id="dpad-vinyl-dot" class="dpad-dot is-ochre" hidden></span>
+    </button>
+  </aside>
+
+  <!-- Centered Tabbed Game Menu: The Field Folio (Menu ☰) -->
+  <div id="field-folio" class="field-folio" hidden role="dialog" aria-modal="true" aria-label="HQ Menu">
+    <div class="folio-backdrop" data-close-folio></div>
+    <section class="folio-sheet">
+      <header class="folio-head">
+        <div class="folio-title-wrap">
+          <h2 class="folio-title">HQ Menu</h2>
+          <span id="folio-sub" class="folio-sub">Crozier · Cotswold Barn</span>
+        </div>
+        <div class="folio-tabs" role="tablist" aria-label="HQ Menu sections">
+          <span class="gp-badge gp-bumper" aria-hidden="true">LB</span>
+          <button type="button" class="folio-tab is-active" data-folio-tab="desk" role="tab" aria-selected="true">
+            <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            <span>Tools</span>
+          </button>
+          <button type="button" class="folio-tab" data-folio-tab="rooms" role="tab" aria-selected="false">
+            <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+            <span>Rooms</span>
+          </button>
+          <button type="button" class="folio-tab" data-folio-tab="threads" role="tab" aria-selected="false">
+            <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Chats</span>
+          </button>
+          <button type="button" class="folio-tab" data-folio-tab="controls" role="tab" aria-selected="false">
+            <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15.5" cy="11" r="1"/><circle cx="17.5" cy="13" r="1"/></svg>
+            <span>Controls</span>
+          </button>
+          <span class="gp-badge gp-bumper" aria-hidden="true">RB</span>
+        </div>
+        <button type="button" class="mini-close" data-close-folio aria-label="Close Menu">×</button>
+      </header>
+      <div id="folio-body" class="folio-body"></div>
+      <footer id="folio-foot" class="folio-foot"></footer>
+    </section>
+  </div>
+
+  <!-- Translucent Frosted Real-Chat Overlay (Hero Interaction) -->
+  <aside id="chat-overlay" class="chat-overlay" aria-label="Live Agent Chat" aria-hidden="true">
+    <div class="chat-header">
+      <div class="chat-threads-wrap">
+        <div id="chat-threads" class="chat-threads" role="tablist" aria-label="Conversation threads"></div>
+        <button type="button" id="chat-new-btn" class="thread-add-btn" title="Start a new thread (or press Menu ☰ → Threads on Xbox)">+ New Thread</button>
+      </div>
+      <button type="button" id="chat-close-btn" class="mini-close" title="Close chat (Esc or Tab)" aria-label="Close chat">×</button>
+    </div>
+
+    <div class="chat-subheader">
+      <div class="chat-active-meta">
+        <span id="chat-active-dot" class="status-dot is-idle" aria-hidden="true"></span>
+        <span id="chat-active-title" class="chat-active-title">Main Personal Helper</span>
+      </div>
+      <span id="chat-active-sub" class="chat-active-sub">PTY · agy</span>
+    </div>
+
+    <div id="chat-terminal-wrap" class="chat-terminal-wrap">
+      <div id="chat-terminal" class="chat-terminal" aria-label="Live agy terminal"></div>
+    </div>
+
+    <!-- Unmistakable Live Voice Recording Banner (shown only while RT / F5 dictation is active) -->
+    <div id="chat-voice-banner" class="chat-voice-banner" hidden role="status" aria-live="polite">
+      <div class="voice-live-left">
+        <span class="voice-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>Voice Recording</span>
+        <span id="chat-voice-timer" class="voice-timer">0:00</span>
+      </div>
+      <div class="voice-live-actions">
+        <button type="button" id="chat-voice-send-btn" class="voice-act-btn is-send"><span class="gp-badge gp-a">A</span> Stop &amp; Send</button>
+        <button type="button" id="chat-voice-stop-btn" class="voice-act-btn"><span class="gp-badge gp-rt">RT</span> Stop &amp; Review</button>
+        <button type="button" id="chat-voice-discard-btn" class="voice-act-btn is-discard"><span class="gp-badge gp-b">B</span> Discard</button>
+      </div>
+    </div>
+
+    <div class="chat-pty-footer">
+      <div class="chat-pty-footer-left">
+        <span id="chat-spatial-chip" class="spatial-chip">Near: Botanical Gallery</span>
+        <button type="button" id="chat-paste-ctx-btn" class="pty-foot-btn" title="Insert current room & target into agy prompt">+ Room Context</button>
+        <button type="button" id="chat-redraw-btn" class="pty-foot-btn" title="Force crisp agy screen redraw without restarting">Redraw</button>
+        <button type="button" id="chat-restart-btn" class="pty-foot-btn" title="Restart this agy terminal session">Restart</button>
+      </div>
+      <span class="composer-hint">Pure agy passthrough · Ctrl+` hides</span>
+      <div class="chat-gp-strip gp-only-hint" aria-label="Xbox agy controls">
+        <span id="chat-voice-badge" class="chat-voice-badge" hidden>● Recording · B Discard</span>
+        <span><span class="gp-badge gp-rt">RT</span> Voice</span>
+        <span><span class="gp-badge gp-bumper">LB/RB</span> Threads</span>
+        <span><span class="gp-badge gp-sys">☰</span> Threads Menu</span>
+        <span><span class="gp-badge gp-sys">⧉</span> Stage File</span>
+        <span><span class="gp-badge gp-a">A</span> Send</span>
+        <span><span class="gp-badge gp-x">X</span> Context</span>
+        <span><span class="gp-badge gp-b">B</span> <span id="chat-gp-b-label">Hide</span></span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Minimal Lightbox (Artwork Inspection, TV Theatre Expand & In-Page Crozier Edition Reader) -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Viewer">
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <figure class="lightbox-frame">
+      <button type="button" class="lightbox-close" data-close-lightbox aria-label="Close viewer">×</button>
+      <header id="lightbox-reader-bar" class="lightbox-reader-bar" hidden></header>
+      <div id="lightbox-media" class="lightbox-media"></div>
+      <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- Exact Script Load Order -->
+  <script src="./vendor/three.min.js"></script>
+  <script src="./vendor/GLTFLoader.js"></script>
+  <script src="./vendor/SkeletonUtils.js"></script>
+  <script src="./vendor/RGBELoader.js" onerror="console.warn('Optional RGBELoader absent')"></script>
+  <script src="./vendor/embedded_data.js"></script>
+  <script src="./assets/manifest.js" onerror="console.warn('Optional asset manifest absent')"></script>
+  <script src="./audio.js"></script>
+  <script src="./radio.js"></script>
+  <script src="./soundscape.js"></script>
+  <script src="./textures.js"></script>
+  <script src="./npcs.js"></script>
+  <script src="./props_extra.js"></script>
+  <script src="./fab_bay.js"></script>
+  <script src="./snug_makeover.js"></script>
+  <script src="./masterpiece.js"></script>
+  <script src="./atmosphere.js"></script>
+  <script src="./barn.js"></script>
+  <script src="./critwall.js"></script>
+  <script src="./inspector3d.js"></script>
+  <script src="./bench_twin.js"></script>
+  <script src="./vendor/xterm/xterm.js"></script>
+  <script src="./vendor/xterm/addon-fit.js"></script>
+  <script src="./vendor/xterm/addon-web-links.js"></script>
+  <script src="./chat.js"></script>
+  <script src="./postfx.js"></script>
+  <script src="./player_body.js"></script>
+  <script src="./tour.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

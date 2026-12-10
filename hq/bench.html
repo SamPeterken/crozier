@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="garage">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Crozier · Hands-Free Bench Companion</title>
+  <style>
+    :root {
+      --bg: #0f1c2b;
+      --surface: #17283c;
+      --surface-2: #1f354e;
+      --border: rgba(245, 243, 238, 0.16);
+      --border-strong: rgba(245, 243, 238, 0.34);
+      --ink: #f5f3ee;
+      --muted: #b3c4d6;
+      --accent: #d9ae35;
+      --accent-ink: #112233;
+      --moss: #7fa650;
+      --moss-bg: rgba(127, 166, 80, 0.16);
+      --clay: #d96b47;
+      --clay-bg: rgba(217, 107, 71, 0.18);
+      --danger: #ff7c63;
+      --danger-bg: rgba(210, 56, 38, 0.22);
+      --code-bg: rgba(10, 20, 32, 0.72);
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius: 14px;
+    }
+
+    html[data-theme="daylight"] {
+      --bg: #f3f0e8;
+      --surface: #fcfbf7;
+      --surface-2: #ebe6d9;
+      --border: rgba(21, 52, 80, 0.18);
+      --border-strong: rgba(21, 52, 80, 0.42);
+      --ink: #142c44;
+      --muted: #465b70;
+      --accent: #143d6b;
+      --accent-ink: #faf8f2;
+      --moss: #3d6322;
+      --moss-bg: rgba(61, 99, 34, 0.12);
+      --clay: #b84f2c;
+      --clay-bg: rgba(184, 79, 44, 0.12);
+      --danger: #a82414;
+      --danger-bg: rgba(196, 48, 30, 0.11);
+      --code-bg: rgba(21, 52, 80, 0.08);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.48;
+      min-height: 100dvh;
+    }
+
+    .app {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 12px 14px 116px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Top masthead bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .brand-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      line-height: 1.1;
+      margin: 2px 0 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .chip-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 38px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .chip-btn.is-on {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    /* Main Mode Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .mode-tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 14px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      min-height: 54px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+    .mode-tab span {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+    .mode-tab.is-active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    /* Progress & Stage Strip */
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .progress-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--moss);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .stage-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .stage-pills::-webkit-scrollbar { display: none; }
+    .stage-pill {
+      appearance: none;
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 40px;
+    }
+    .stage-pill.is-active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    /* Collapsible Stage Safety Note */
+    details.stage-note {
+      background: var(--clay-bg);
+      border: 1px solid var(--clay);
+      border-left: 5px solid var(--clay);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+    details.stage-note summary {
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    details.stage-note summary::-webkit-details-marker { display: none; }
+    .stage-note-body {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(217, 107, 71, 0.25);
+    }
+    details.stage-note strong { color: var(--ink); }
+
+    /* Active Step Hero Card (Glove-Friendly) */
+    .step-card {
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .step-card.is-p0 {
+      border-color: var(--danger);
+    }
+    .step-card.is-done {
+      border-color: var(--moss);
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .step-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .step-num-badge {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .tag-pill {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .tag-p0 { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
+    .tag-gate { background: var(--clay-bg); color: var(--clay); border: 1px solid var(--clay); }
+    .tag-done { background: var(--moss-bg); color: var(--moss); border: 1px solid var(--moss); }
+
+    .voice-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .probe-body {
+      font-size: 17px;
+      line-height: 1.52;
+    }
+    .expected-box {
+      background: var(--moss-bg);
+      border: 1px solid var(--moss);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .expected-box .section-label { color: var(--moss); }
+
+    details.fault-box {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    details.fault-box summary {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--danger);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 36px;
+    }
+    details.fault-box summary::-webkit-details-marker { display: none; }
+    .fault-body {
+      margin-top: 8px;
+      font-size: 14.5px;
+      line-height: 1.48;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 124, 99, 0.28);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--code-bg);
+    }
+    .ok-val { font-weight: 800; color: var(--moss); }
+    .fail-lead { font-weight: 800; color: var(--danger); }
+
+    /* Step Action Grid (Glove-Friendly >= 56px targets) */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      font-weight: 700;
+      padding: 15px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      min-height: 58px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn-pass {
+      background: var(--moss);
+      border-color: var(--moss);
+      color: #0e1a0c;
+      grid-column: 1 / -1;
+      font-size: 17px;
+      min-height: 64px;
+    }
+    html[data-theme="daylight"] .btn-pass { color: #ffffff; }
+    .btn-photo {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn-snag {
+      background: var(--clay-bg);
+      border-color: var(--clay);
+      color: var(--ink);
+    }
+
+    /* Quick Step Jump Strip */
+    .step-list-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .step-jump-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+      gap: 7px;
+    }
+    .step-dot {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      min-height: 46px;
+    }
+    .step-dot.is-current {
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 0 2px rgba(217, 174, 53, 0.25);
+    }
+    .step-dot.is-done {
+      background: var(--moss-bg);
+      border-color: var(--moss);
+      color: var(--moss);
+    }
+
+    /* Bench Photo Upload Preview & Status */
+    .photo-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .photo-preview {
+      width: 100%;
+      max-height: 260px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #0a1420;
+      border: 1px solid var(--border);
+    }
+    .note-input {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      min-height: 50px;
+    }
+
+    /* Shutdown & Radio Cards */
+    .check-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      cursor: pointer;
+      min-height: 70px;
+    }
+    .check-item.is-done {
+      border-color: var(--moss);
+      background: var(--moss-bg);
+    }
+    .check-box-vis {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    .check-item.is-done .check-box-vis {
+      background: var(--moss);
+      border-color: var(--moss);
+      color: #0e1a0c;
+    }
+    .check-title { font-size: 16.5px; font-weight: 700; margin: 0 0 3px; }
+    .check-sub { font-size: 14px; color: var(--muted); margin: 0; }
+
+    .radio-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .radio-item.is-playing { border-color: var(--accent); }
+    .radio-meta { min-width: 0; flex: 1 1 auto; }
+    .radio-title { font-weight: 700; font-size: 15.5px; margin: 0 0 3px; }
+    .radio-sub { font-size: 12.5px; color: var(--muted); margin: 0; }
+    .radio-player-bar {
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    audio { width: 100%; }
+
+    /* Sticky Bottom Thumb Navigation Bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-top: 1px solid var(--border-strong);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    }
+    .bottom-inner {
+      max-width: 740px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr 1fr;
+      gap: 8px;
+    }
+    .bottom-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 12px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      min-height: 54px;
+    }
+    .bottom-btn.is-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      max-width: min(92vw, 540px);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-kicker">Crozier No. 1</span>
+        <h1 class="brand-title">Bench Mode</h1>
+      </div>
+      <div class="top-actions">
+        <button id="btn-wake" class="chip-btn" type="button" title="Keep phone/laptop screen awake">Awake</button>
+        <button id="btn-theme" class="chip-btn" type="button" title="Toggle Garage Dark / Daylight Paper">Daylight</button>
+        <a class="chip-btn" href="/" title="Return to 3D Cotswold Barn HQ">3D HQ</a>
+      </div>
+    </header>
+
+    <nav class="mode-tabs" role="tablist" aria-label="Companion views">
+      <button class="mode-tab is-active" data-tab="bringup" type="button" role="tab" aria-selected="true">
+        Bring-Up
+        <span id="tab-bringup-sub">Loading sheet…</span>
+      </button>
+      <button class="mode-tab" data-tab="shutdown" type="button" role="tab" aria-selected="false">
+        Shutdown
+        <span id="tab-shutdown-sub">0/5 checks</span>
+      </button>
+      <button class="mode-tab" data-tab="radio" type="button" role="tab" aria-selected="false">
+        Radio 4
+        <span id="tab-radio-sub">Debriefs</span>
+      </button>
+    </nav>
+
+    <!-- ===================== TAB 1: BRING-UP CHECKLIST ===================== -->
+    <section id="panel-bringup">
+      <div class="progress-card">
+        <div class="progress-top">
+          <span id="progress-label">Loading crozier_bench_bringup_a4.html…</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button id="btn-autoread" class="chip-btn" type="button" style="min-height:34px;padding:5px 10px;font-size:12px;">Auto-Speak: Off</button>
+            <button id="btn-reset" class="chip-btn" type="button" style="min-height:34px;padding:5px 10px;font-size:12px;">Reset</button>
+          </div>
+        </div>
+        <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+        <div id="stage-pills" class="stage-pills"></div>
+      </div>
+
+      <div id="stale-banner" class="stage-note" hidden>
+        <strong>Saved checks from an earlier session:</strong> <span id="stale-banner-msg"></span>
+      </div>
+
+      <details id="stage-note-box" class="stage-note" hidden>
+        <summary><span id="stage-note-summary">Stage Safety Note</span><span>▾</span></summary>
+        <div id="stage-note-body" class="stage-note-body"></div>
+      </details>
+
+      <article id="step-card" class="step-card" aria-live="polite">
+        <div class="step-head">
+          <div class="step-badges">
+            <span id="step-num" class="step-num-badge">…</span>
+            <span id="step-tag-p0" class="tag-pill tag-p0" hidden>P0 SAFETY</span>
+            <span id="step-tag-gate" class="tag-pill tag-gate" hidden>GATE</span>
+            <span id="step-tag-done" class="tag-pill tag-done" hidden>✓ PASSED</span>
+          </div>
+          <div class="voice-row">
+            <button id="btn-speak" class="chip-btn" type="button">🔊 Read Aloud</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-label">Probe / Action</div>
+          <div id="step-probe" class="probe-body">Parsing real bring-up steps…</div>
+        </div>
+
+        <div class="expected-box">
+          <div class="section-label">Expected Reading / Pass Gate</div>
+          <div id="step-expected">—</div>
+        </div>
+
+        <details id="step-fault-wrap" class="fault-box">
+          <summary>
+            <span>⚠ Fault Recovery (Tap if 0 V / Wrong / Trip)</span>
+            <span>▾</span>
+          </summary>
+          <div id="step-fault" class="fault-body">—</div>
+        </details>
+
+        <div class="action-grid">
+          <button id="btn-pass-next" class="btn btn-pass" type="button">✓ Mark Pass &amp; Next Step</button>
+          <button id="btn-photo-open" class="btn btn-photo" type="button">📷 Bench Photo → Crit Wall</button>
+          <button id="btn-log-snag" class="btn btn-snag" type="button">⚠ Report Snag → agy</button>
+        </div>
+      </article>
+
+      <!-- Hidden file/camera picker + quick photo send sheet -->
+      <input id="photo-file-input" type="file" accept="image/*" capture="environment" hidden />
+      <div id="photo-sheet" class="photo-sheet" hidden>
+        <div class="section-label">Ready to Pin onto Foundry Crit Wall &amp; Send to agy</div>
+        <img id="photo-preview" class="photo-preview" alt="Bench capture preview" />
+        <input id="photo-caption" class="note-input" type="text" placeholder="Optional note (e.g. UBEC-8A glued at 6.02 V)" />
+        <label style="display:flex;align-items:center;gap:10px;font-size:14.5px;min-height:36px;">
+          <input id="photo-send-agy" type="checkbox" checked style="width:22px;height:22px;" />
+          Also post this bench photo to the active <code>agy</code> thread
+        </label>
+        <div class="action-grid">
+          <button id="btn-photo-send" class="btn btn-photo" type="button">Upload &amp; Pin Photo</button>
+          <button id="btn-photo-cancel" class="btn" type="button">Cancel</button>
+        </div>
+      </div>
+
+      <!-- Snag composer sheet -->
+      <div id="snag-sheet" class="photo-sheet" hidden>
+        <div class="section-label">Send Bench Snag / Measurement to agy</div>
+        <input id="snag-input" class="note-input" type="text" placeholder="What did your meter or scope read? (e.g. ADC1 reading 0.44 V at 6 V)" />
+        <div class="action-grid">
+          <button id="btn-snag-send" class="btn btn-snag" type="button">Send Snag → agy</button>
+          <button id="btn-snag-cancel" class="btn" type="button">Cancel</button>
+        </div>
+      </div>
+
+      <div class="step-list-card">
+        <div class="section-label">Jump Directly to Step</div>
+        <div id="step-jump-grid" class="step-jump-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 2: WORKSHOP SHUTDOWN ===================== -->
+    <section id="panel-shutdown" hidden>
+      <div class="progress-card">
+        <div class="progress-top">
+          <span>Workshop Shutdown Routine</span>
+          <div style="display:flex;gap:6px;">
+            <button id="btn-speak-shutdown" class="chip-btn" type="button" style="min-height:36px;">🔊 Speak</button>
+            <button id="btn-reset-shutdown" class="chip-btn" type="button" style="min-height:36px;">Reset</button>
+          </div>
+        </div>
+        <div style="font-size:13.5px;color:var(--muted);">
+          Tap each physical safety check as you perform it. Only completed checks are logged.
+        </div>
+      </div>
+      <div id="shutdown-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+      <button id="btn-shutdown-log" class="btn btn-pass" type="button">Log Completed Shutdown Checks → agy</button>
+    </section>
+
+    <!-- ===================== TAB 3: RADIO 4 BENCH DEBRIEFS ===================== -->
+    <section id="panel-radio" hidden>
+      <div id="radio-now-box" class="radio-player-bar" hidden>
+        <div class="section-label" style="color:var(--accent);margin:0;">Now Playing · BBC Radio 4 Single-Narrator Debrief</div>
+        <div id="radio-now-title" style="font-weight:700;font-size:16px;">—</div>
+        <audio id="radio-audio" controls preload="metadata"></audio>
+      </div>
+      <div id="radio-list" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="progress-card">Loading Radio 4 debriefs from Crozier HQ…</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Sticky bottom thumb navigation bar (Bring-Up mode) -->
+  <div id="bottom-bar" class="bottom-bar">
+    <div class="bottom-inner">
+      <button id="btn-prev" class="bottom-btn" type="button">← Prev</button>
+      <button id="btn-speak-bottom" class="bottom-btn is-primary" type="button">🔊 Speak Step</button>
+      <button id="btn-next" class="bottom-btn" type="button">Next →</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "crozier_bench_companion_v1";
+      const SHUTDOWN_STEPS = [
+        {
+          id: "sd-1",
+          title: "1. Disconnect 18 V Bosch & 42 V Drive Packs",
+          sub: "Unplug XT60 and XT90-S connectors; verify 0.0 V on main bus after capacitor bleed.",
+        },
+        {
+          id: "sd-2",
+          title: "2. Main Isolator / SW80 OFF & Charger Unplugged",
+          sub: "Confirm red E-stop mushroom pressed down and bench PSU switched off at mains.",
+        },
+        {
+          id: "sd-3",
+          title: "3. Fit Stanley Blade Guard & Park SO-101 Arm",
+          sub: "Lock Cutter v2.3 anvil guard in place so exposed blade edge cannot be caught on bench.",
+        },
+        {
+          id: "sd-4",
+          title: "4. Sync Jetson Bench Logs & Check Host-Guard Idle",
+          sub: "Confirm latest run_XXXX/ticks.jsonl is mirrored to ~/Crozier/bench_runs/ and laptop fans are quiet.",
+        },
+        {
+          id: "sd-5",
+          title: "5. Clear Conductive Swarf & Soldering Iron Off",
+          sub: "Brush solder/wire offcuts away from SURGE MASTER 3000 PCB and verify iron LED is cold.",
+        },
+      ];
+
+      // Optional LAN PIN from URL ?pin=XXXX -> persisted in sessionStorage
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlPin = (urlParams.get("pin") || "").trim();
+      if (urlPin) {
+        try { sessionStorage.setItem("crozier_lan_pin", urlPin); } catch (_) {}
+      }
+      function getPinHeader() {
+        let pin = urlPin;
+        if (!pin) {
+          try { pin = sessionStorage.getItem("crozier_lan_pin") || ""; } catch (_) {}
+        }
+        return pin ? { "X-Crozier-Pin": pin } : {};
+      }
+
+      const state = {
+        tab: "bringup",
+        stages: [], // [{ id, title, meta, noteHtml, steps: [...] }]
+        steps: [],  // flat list of all 20 steps
+        currentIdx: 0,
+        done: {},
+        shutdownDone: {},
+        savedAt: 0,
+        sheetHash: "",
+        autoRead: false,
+        wakeLock: null,
+        wakeWanted: false,
+        p0ArmStepId: "",
+        p0ArmTimer: 0,
+        pendingPhotoDataUrl: "",
+        radioTracks: [],
+        activeRadioUrl: "",
+      };
+
+      // Strict allowlist sanitizer for local bring-up sheet HTML (strips scripts, event handlers & images)
+      function sanitizeBringupHtml(rawHtml) {
+        const tmp = document.createElement("div");
+        tmp.innerHTML = String(rawHtml || "");
+        const ALLOWED = new Set(["STRONG", "EM", "B", "I", "CODE", "SPAN", "BR", "ABBR"]);
+        const cleanNode = (node) => {
+          if (node.nodeType === Node.TEXT_NODE) return document.createTextNode(node.nodeValue || "");
+          if (node.nodeType !== Node.ELEMENT_NODE) return document.createTextNode("");
+          const tag = node.tagName.toUpperCase();
+          if (tag === "SCRIPT" || tag === "STYLE" || tag === "IFRAME" || tag === "IMG" || tag === "SVG") {
+            return document.createTextNode("");
+          }
+          const out = ALLOWED.has(tag) ? document.createElement(tag.toLowerCase()) : document.createDocumentFragment();
+          if (ALLOWED.has(tag)) {
+            if (node.className && /^(ok-val|fail-lead)$/.test(node.className.trim())) {
+              out.className = node.className.trim();
+            }
+            if (tag === "ABBR" && node.getAttribute("title")) {
+              out.setAttribute("title", node.getAttribute("title"));
+            }
+          }
+          Array.from(node.childNodes).forEach((ch) => out.appendChild(cleanNode(ch)));
+          return out;
+        };
+        const frag = document.createDocumentFragment();
+        Array.from(tmp.childNodes).forEach((ch) => frag.appendChild(cleanNode(ch)));
+        const host = document.createElement("div");
+        host.appendChild(frag);
+        return host.innerHTML;
+      }
+
+      function simpleHash(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(16);
+      }
+
+      function loadSaved() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const obj = JSON.parse(raw);
+          if (obj && typeof obj.done === "object") state.done = obj.done;
+          if (obj && typeof obj.shutdownDone === "object") state.shutdownDone = obj.shutdownDone;
+          if (typeof obj.currentIdx === "number") state.currentIdx = obj.currentIdx;
+          if (typeof obj.autoRead === "boolean") state.autoRead = obj.autoRead;
+          if (typeof obj.savedAt === "number") state.savedAt = obj.savedAt;
+          if (typeof obj.sheetHash === "string") state.sheetHash = obj.sheetHash;
+          if (obj.theme === "daylight" || obj.theme === "garage") {
+            document.documentElement.setAttribute("data-theme", obj.theme);
+          }
+        } catch (_) {}
+      }
+
+      function saveState() {
+        try {
+          state.savedAt = Date.now();
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              done: state.done,
+              shutdownDone: state.shutdownDone,
+              currentIdx: state.currentIdx,
+              autoRead: state.autoRead,
+              savedAt: state.savedAt,
+              sheetHash: state.sheetHash,
+              theme: document.documentElement.getAttribute("data-theme") || "garage",
+            })
+          );
+        } catch (_) {}
+      }
+
+      const elToast = document.getElementById("toast");
+      let toastTimer = null;
+      function showToast(msg) {
+        elToast.textContent = msg;
+        elToast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { elToast.hidden = true; }, 3200);
+      }
+
+      // Speech synthesis (hands-free en-GB voice)
+      let cachedVoice = null;
+      function pickUkVoice() {
+        if (!("speechSynthesis" in window)) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        return (
+          voices.find((v) => /en-GB/i.test(v.lang) && /natural|google|daniel|serena|kate|arthur/i.test(v.name)) ||
+          voices.find((v) => /en-GB/i.test(v.lang)) ||
+          voices.find((v) => /^en/i.test(v.lang)) ||
+          null
+        );
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.onvoiceschanged = () => { cachedVoice = pickUkVoice(); };
+        cachedVoice = pickUkVoice();
+      }
+      function speakText(text) {
+        if (!("speechSynthesis" in window)) {
+          showToast("Voice readout unavailable in this browser.");
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const cleaned = String(text || "")
+          .replace(/→/g, " to ")
+          .replace(/↔/g, " to ")
+          .replace(/≤/g, " less than or equal to ")
+          .replace(/≥/g, " greater than or equal to ")
+          .replace(/Ω/g, " ohms ")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (!cleaned) return;
+        const u = new SpeechSynthesisUtterance(cleaned);
+        u.lang = "en-GB";
+        u.rate = 0.98;
+        if (!cachedVoice) cachedVoice = pickUkVoice();
+        if (cachedVoice) u.voice = cachedVoice;
+        window.speechSynthesis.speak(u);
+      }
+
+      function speakCurrentStep() {
+        const s = state.steps[state.currentIdx];
+        if (!s) return;
+        const prefix = s.isP0 ? `Priority zero safety step ${s.num}. ` : `Step ${s.num}. `;
+        speakText(`${prefix}${s.probeText}. Expected reading: ${s.expectedText}`);
+      }
+
+      // Wake Lock (re-acquires automatically after returning from the phone camera!)
+      const btnWake = document.getElementById("btn-wake");
+      async function acquireWakeLock() {
+        if (!("wakeLock" in navigator)) return;
+        try {
+          state.wakeLock = await navigator.wakeLock.request("screen");
+          btnWake.classList.add("is-on");
+          btnWake.textContent = "Awake ✓";
+          state.wakeLock.addEventListener("release", () => {
+            state.wakeLock = null;
+            if (!state.wakeWanted) {
+              btnWake.classList.remove("is-on");
+              btnWake.textContent = "Awake";
+            }
+          });
+        } catch (_) {}
+      }
+      async function toggleWakeLock(forceOn) {
+        if (!("wakeLock" in navigator)) {
+          showToast("Screen Wake Lock not supported in this browser.");
+          return;
+        }
+        if (state.wakeWanted && !forceOn) {
+          state.wakeWanted = false;
+          if (state.wakeLock) {
+            try { await state.wakeLock.release(); } catch (_) {}
+            state.wakeLock = null;
+          }
+          btnWake.classList.remove("is-on");
+          btnWake.textContent = "Awake";
+          return;
+        }
+        state.wakeWanted = true;
+        await acquireWakeLock();
+      }
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && state.wakeWanted && !state.wakeLock) {
+          acquireWakeLock();
+        }
+      });
+      btnWake.addEventListener("click", () => toggleWakeLock(false));
+
+      // Theme toggle (Garage Dark / Daylight Paper)
+      const btnTheme = document.getElementById("btn-theme");
+      function syncThemeBtn() {
+        const cur = document.documentElement.getAttribute("data-theme") || "garage";
+        btnTheme.textContent = cur === "garage" ? "Daylight" : "Garage";
+      }
+      btnTheme.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") || "garage";
+        document.documentElement.setAttribute("data-theme", cur === "garage" ? "daylight" : "garage");
+        syncThemeBtn();
+        saveState();
+      });
+
+      // Tabs
+      function switchTab(tab) {
+        state.tab = tab;
+        document.querySelectorAll(".mode-tab").forEach((b) => {
+          const on = b.dataset.tab === tab;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        document.getElementById("panel-bringup").hidden = tab !== "bringup";
+        document.getElementById("panel-shutdown").hidden = tab !== "shutdown";
+        document.getElementById("panel-radio").hidden = tab !== "radio";
+        document.getElementById("bottom-bar").hidden = tab !== "bringup";
+      }
+      document.querySelectorAll(".mode-tab").forEach((b) => {
+        b.addEventListener("click", () => switchTab(b.dataset.tab));
+      });
+
+      // Parse live crozier_bench_bringup_a4.html
+      async function loadBringupSheet() {
+        const res = await fetch("/media/crozier/crozier_bench_bringup_a4.html", {
+          cache: "no-cache",
+          headers: getPinHeader(),
+        });
+        if (!res.ok) throw new Error("Could not load crozier_bench_bringup_a4.html");
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+
+        const stages = [];
+        const flatSteps = [];
+        const stageBars = doc.querySelectorAll(".stage-bar");
+
+        stageBars.forEach((bar, sIdx) => {
+          const h2 = bar.querySelector("h2");
+          const metaEl = bar.querySelector(".stage-meta");
+          const title = (h2 ? h2.textContent : `Stage ${sIdx + 1}`).replace(/\s+/g, " ").trim();
+          const shortTitle = title.split("—")[0].trim() || `Stage ${sIdx + 1}`;
+          const meta = (metaEl ? metaEl.textContent : "").replace(/\s+/g, " ").trim();
+
+          let noteHtml = "";
+          let tbl = null;
+          let sib = bar.nextElementSibling;
+          while (sib) {
+            if (sib.classList.contains("stage-bar")) break;
+            if (sib.classList.contains("stage-note") && !noteHtml) noteHtml = sib.innerHTML;
+            if (sib.matches("table.steps")) { tbl = sib; break; }
+            sib = sib.nextElementSibling;
+          }
+
+          const stageObj = {
+            idx: sIdx,
+            title,
+            shortTitle,
+            meta,
+            noteHtml,
+            firstStepIndex: flatSteps.length,
+            steps: [],
+          };
+
+          if (tbl) {
+            tbl.querySelectorAll("tbody tr").forEach((tr) => {
+              const tds = tr.querySelectorAll("td");
+              if (tds.length < 5) return;
+              const numEl = tds[0].querySelector(".step-num");
+              const num = (numEl ? numEl.textContent : tds[0].textContent).trim();
+              const chk = tds[3].querySelector("input[data-step]");
+              const id = (chk && chk.getAttribute("data-step")) || `step-${flatSteps.length + 1}`;
+              const isP0 = tr.classList.contains("p0-row") || Boolean(tds[0].querySelector(".p0-tag"));
+              const isGate = Boolean(tds[0].querySelector(".gate-tag"));
+
+              const step = {
+                id,
+                num,
+                stageIdx: sIdx,
+                stageTitle: title,
+                stageShort: shortTitle,
+                stageMeta: meta,
+                stageNoteHtml: noteHtml,
+                isP0,
+                isGate,
+                probeHtml: sanitizeBringupHtml(tds[1].innerHTML),
+                probeText: tds[1].textContent.replace(/\s+/g, " ").trim(),
+                expectedHtml: sanitizeBringupHtml(tds[2].innerHTML),
+                expectedText: tds[2].textContent.replace(/\s+/g, " ").trim(),
+                faultHtml: sanitizeBringupHtml(tds[4].innerHTML),
+                faultText: tds[4].textContent.replace(/\s+/g, " ").trim(),
+              };
+              stageObj.steps.push(step);
+              flatSteps.push(step);
+            });
+          }
+
+          if (stageObj.steps.length > 0) stages.push(stageObj);
+        });
+
+        state.stages = stages;
+        state.steps = flatSteps;
+        const liveHash = simpleHash(flatSteps.map((s) => `${s.id}:${s.probeText}:${s.expectedText}`).join("|"));
+        const hasAnyDone = Object.values(state.done).some(Boolean);
+        const staleBanner = document.getElementById("stale-banner");
+        const staleMsg = document.getElementById("stale-banner-msg");
+        if (hasAnyDone && state.sheetHash && state.sheetHash !== liveHash) {
+          staleMsg.textContent = "Bring-up sheet was revised since your last run — tap Reset before powering a board.";
+          staleBanner.hidden = false;
+        } else if (hasAnyDone && state.savedAt && Date.now() - state.savedAt > 12 * 3600 * 1000) {
+          staleMsg.textContent = "Saved ticks are >12 hours old — tap Reset before starting a fresh board bring-up.";
+          staleBanner.hidden = false;
+        } else {
+          staleBanner.hidden = true;
+        }
+        state.sheetHash = liveHash;
+        if (state.currentIdx >= state.steps.length) state.currentIdx = 0;
+        renderBringup();
+      }
+
+      function renderBringup() {
+        const total = state.steps.length;
+        const doneCount = state.steps.filter((s) => state.done[s.id]).length;
+        const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+        document.getElementById("tab-bringup-sub").textContent = `${doneCount}/${total} done`;
+        document.getElementById("progress-label").textContent = `${doneCount} of ${total} bring-up steps passed (${pct}%)`;
+        document.getElementById("progress-fill").style.width = `${pct}%`;
+
+        const btnAuto = document.getElementById("btn-autoread");
+        btnAuto.textContent = `Auto-Speak: ${state.autoRead ? "On" : "Off"}`;
+        btnAuto.classList.toggle("is-on", state.autoRead);
+
+        const cur = state.steps[state.currentIdx];
+        if (!cur) return;
+
+        // Stage pills
+        const pillsWrap = document.getElementById("stage-pills");
+        pillsWrap.innerHTML = "";
+        state.stages.forEach((st) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "stage-pill" + (st.idx === cur.stageIdx ? " is-active" : "");
+          const stDone = st.steps.filter((s) => state.done[s.id]).length;
+          b.textContent = `${st.shortTitle} (${stDone}/${st.steps.length})`;
+          b.addEventListener("click", () => {
+            state.currentIdx = st.firstStepIndex;
+            saveState();
+            renderBringup();
+            if (state.autoRead) speakCurrentStep();
+          });
+          pillsWrap.appendChild(b);
+        });
+
+        // Stage note banner (collapsible & sanitized so step stays above the fold on mobile!)
+        const noteBox = document.getElementById("stage-note-box");
+        if (cur.stageNoteHtml) {
+          document.getElementById("stage-note-summary").textContent = `⚠ ${cur.stageShort} Safety Note · ${cur.stageMeta || "Tap to read"}`;
+          document.getElementById("stage-note-body").innerHTML = sanitizeBringupHtml(cur.stageNoteHtml);
+          noteBox.hidden = false;
+        } else {
+          noteBox.hidden = true;
+        }
+
+        // Main step card
+        const card = document.getElementById("step-card");
+        const isDone = Boolean(state.done[cur.id]);
+        card.classList.toggle("is-p0", cur.isP0 && !isDone);
+        card.classList.toggle("is-done", isDone);
+
+        document.getElementById("step-num").textContent = `Step ${cur.num}`;
+        document.getElementById("step-tag-p0").hidden = !cur.isP0;
+        document.getElementById("step-tag-gate").hidden = !cur.isGate;
+        document.getElementById("step-tag-done").hidden = !isDone;
+        document.getElementById("step-probe").innerHTML = cur.probeHtml;
+        document.getElementById("step-expected").innerHTML = cur.expectedHtml;
+        document.getElementById("step-fault").innerHTML = cur.faultHtml;
+        document.getElementById("step-fault-wrap").open = false;
+
+        const btnPass = document.getElementById("btn-pass-next");
+        btnPass.textContent = isDone
+          ? (state.currentIdx < total - 1 ? "✓ Passed · Advance to Next Step →" : "✓ Final Step Passed!")
+          : (state.currentIdx < total - 1 ? "✓ Mark Pass & Next Step" : "✓ Mark Final Step Passed");
+
+        // Jump grid
+        const grid = document.getElementById("step-jump-grid");
+        grid.innerHTML = "";
+        state.steps.forEach((s, idx) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "step-dot" + (idx === state.currentIdx ? " is-current" : "") + (state.done[s.id] ? " is-done" : "");
+          b.textContent = state.done[s.id] ? `✓${s.num}` : s.num;
+          b.addEventListener("click", () => {
+            state.currentIdx = idx;
+            saveState();
+            renderBringup();
+            if (state.autoRead) speakCurrentStep();
+          });
+          grid.appendChild(b);
+        });
+      }
+
+      // Navigation & Pass controls
+      document.getElementById("btn-prev").addEventListener("click", () => {
+        if (state.currentIdx > 0) {
+          state.currentIdx -= 1;
+          saveState();
+          renderBringup();
+          if (state.autoRead) speakCurrentStep();
+        }
+      });
+      document.getElementById("btn-next").addEventListener("click", () => {
+        if (state.currentIdx < state.steps.length - 1) {
+          state.currentIdx += 1;
+          saveState();
+          renderBringup();
+          if (state.autoRead) speakCurrentStep();
+        }
+      });
+      document.getElementById("btn-pass-next").addEventListener("click", () => {
+        const cur = state.steps[state.currentIdx];
+        if (!cur) return;
+        const alreadyDone = Boolean(state.done[cur.id]);
+        if ((cur.isP0 || cur.isGate) && !alreadyDone && state.p0ArmStepId !== cur.id) {
+          state.p0ArmStepId = cur.id;
+          clearTimeout(state.p0ArmTimer);
+          const btnPass = document.getElementById("btn-pass-next");
+          btnPass.textContent = `Tap Again to Confirm ${cur.isP0 ? "P0 Safety" : "Gate"} Step ${cur.num} ✓`;
+          showToast(`Safety gate: tap again to confirm Step ${cur.num} verified`);
+          state.p0ArmTimer = setTimeout(() => {
+            if (state.p0ArmStepId === cur.id) {
+              state.p0ArmStepId = "";
+              renderBringup();
+            }
+          }, 4200);
+          return;
+        }
+        state.p0ArmStepId = "";
+        clearTimeout(state.p0ArmTimer);
+        state.done[cur.id] = true;
+        if (state.currentIdx < state.steps.length - 1) {
+          state.currentIdx += 1;
+        }
+        saveState();
+        renderBringup();
+        showToast(`Step ${cur.num} marked passed`);
+        if (state.autoRead) speakCurrentStep();
+      });
+      document.getElementById("btn-speak").addEventListener("click", speakCurrentStep);
+      document.getElementById("btn-speak-bottom").addEventListener("click", speakCurrentStep);
+      document.getElementById("btn-autoread").addEventListener("click", () => {
+        state.autoRead = !state.autoRead;
+        saveState();
+        renderBringup();
+        showToast(state.autoRead ? "Auto-Speak enabled on step advance" : "Auto-Speak off");
+      });
+      let resetArmed = false;
+      document.getElementById("btn-reset").addEventListener("click", (ev) => {
+        if (!resetArmed) {
+          resetArmed = true;
+          ev.currentTarget.textContent = "Confirm?";
+          setTimeout(() => { resetArmed = false; ev.currentTarget.textContent = "Reset"; }, 3500);
+          return;
+        }
+        resetArmed = false;
+        ev.currentTarget.textContent = "Reset";
+        state.done = {};
+        state.currentIdx = 0;
+        saveState();
+        renderBringup();
+        showToast("Bring-up checklist reset");
+      });
+
+      // One-Tap Bench Photo -> Foundry Crit Wall + agy
+      const photoInput = document.getElementById("photo-file-input");
+      const photoSheet = document.getElementById("photo-sheet");
+      const photoPreview = document.getElementById("photo-preview");
+      const photoCaption = document.getElementById("photo-caption");
+
+      document.getElementById("btn-photo-open").addEventListener("click", () => {
+        photoInput.value = "";
+        photoInput.click();
+      });
+
+      photoInput.addEventListener("change", () => {
+        const file = photoInput.files && photoInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 1440;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            const cw = Math.max(1, Math.round(img.width * scale));
+            const ch = Math.max(1, Math.round(img.height * scale));
+            const c = document.createElement("canvas");
+            c.width = cw;
+            c.height = ch;
+            c.getContext("2d").drawImage(img, 0, 0, cw, ch);
+            state.pendingPhotoDataUrl = c.toDataURL("image/png");
+            photoPreview.src = state.pendingPhotoDataUrl;
+            const cur = state.steps[state.currentIdx];
+            photoCaption.value = cur ? `Bench Step ${cur.num}` : "Bench capture";
+            photoSheet.hidden = false;
+            photoSheet.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          };
+          img.src = String(reader.result || "");
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("btn-photo-cancel").addEventListener("click", () => {
+        state.pendingPhotoDataUrl = "";
+        photoSheet.hidden = true;
+      });
+
+      document.getElementById("btn-photo-send").addEventListener("click", async () => {
+        if (!state.pendingPhotoDataUrl) return;
+        const cur = state.steps[state.currentIdx];
+        const label = cur ? `bench_step_${cur.num.replace(/[^0-9a-zA-Z]+/g, "_")}` : "bench_photo";
+        const note = (photoCaption.value || "").trim() || (cur ? `Bench Step ${cur.num}` : "Bench Photo");
+        const sendToAgy = document.getElementById("photo-send-agy").checked;
+        const btn = document.getElementById("btn-photo-send");
+        btn.disabled = true;
+        btn.textContent = "Uploading…";
+        try {
+          const snapRes = await fetch("/api/snapshot", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", ...getPinHeader() },
+            body: JSON.stringify({ dataUrl: state.pendingPhotoDataUrl, label }),
+          });
+          const snap = await snapRes.json();
+          if (!snap.ok) throw new Error(snap.error || "Snapshot upload failed");
+
+          // Pin onto Foundry Crit Wall in roomState
+          const stRes = await fetch("/api/state", { headers: getPinHeader() });
+          const st = await stRes.json();
+          const existingPins = (st.roomState && st.roomState.critWall && Array.isArray(st.roomState.critWall.pins))
+            ? st.roomState.critWall.pins
+            : [];
+          const nextPins = [
+            {
+              url: snap.url,
+              absPath: snap.absPath,
+              title: note,
+              caption: `Bench Companion · ${new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`,
+            },
+            ...existingPins.filter((p) => p && p.url !== snap.url),
+          ].slice(0, 24);
+
+          const roomRes = await fetch("/api/room", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", ...getPinHeader() },
+            body: JSON.stringify({ critWall: { pins: nextPins } }),
+          });
+          if (!roomRes.ok) throw new Error(`Crit Wall pin HTTP ${roomRes.status}`);
+
+          if (sendToAgy) {
+            const activeThread = (st.roomState && st.roomState.activeThreadId) || st.defaultThreadId || "";
+            const msg = `[Bench Photo · ${cur ? "Step " + cur.num : "Workshop"}] ${note}\nSaved & pinned to Foundry Crit Wall: ${snap.absPath}`;
+            const chatRes = await fetch("/api/chat/send", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", ...getPinHeader() },
+              body: JSON.stringify({ conversationId: activeThread, message: msg }),
+            });
+            if (!chatRes.ok) throw new Error(`agy send HTTP ${chatRes.status}`);
+          }
+
+          photoSheet.hidden = true;
+          state.pendingPhotoDataUrl = "";
+          showToast("Pinned to Foundry Crit Wall" + (sendToAgy ? " & sent to agy!" : "!"));
+        } catch (err) {
+          showToast(`Upload failed: ${err.message}`);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Upload & Pin Photo";
+        }
+      });
+
+      // Report Snag -> agy
+      const snagSheet = document.getElementById("snag-sheet");
+      const snagInput = document.getElementById("snag-input");
+      document.getElementById("btn-log-snag").addEventListener("click", () => {
+        snagSheet.hidden = false;
+        snagInput.focus();
+      });
+      document.getElementById("btn-snag-cancel").addEventListener("click", () => {
+        snagSheet.hidden = true;
+      });
+      document.getElementById("btn-snag-send").addEventListener("click", async () => {
+        const cur = state.steps[state.currentIdx];
+        const reading = snagInput.value.trim();
+        if (!reading) {
+          showToast("Type your meter/scope reading first.");
+          return;
+        }
+        try {
+          const stRes = await fetch("/api/state", { headers: getPinHeader() });
+          const st = await stRes.json();
+          const activeThread = (st.roomState && st.roomState.activeThreadId) || "";
+          const msg = `[Bench Snag · Step ${cur ? cur.num : "?"}] Reading: ${reading}\nExpected: ${cur ? cur.expectedText : ""}\nPlease advise next fault check.`;
+          const res = await fetch("/api/chat/send", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", ...getPinHeader() },
+            body: JSON.stringify({ conversationId: activeThread, message: msg }),
+          });
+          const data = await res.json();
+          if (!data.ok) throw new Error(data.error || "Send failed");
+          snagInput.value = "";
+          snagSheet.hidden = true;
+          showToast("Snag sent to active agy thread");
+        } catch (err) {
+          showToast(`Could not send: ${err.message}`);
+        }
+      });
+
+      // Shutdown Tab
+      function renderShutdown() {
+        const wrap = document.getElementById("shutdown-list");
+        wrap.innerHTML = "";
+        let doneCount = 0;
+        SHUTDOWN_STEPS.forEach((item) => {
+          const isDone = Boolean(state.shutdownDone[item.id]);
+          if (isDone) doneCount += 1;
+          const card = document.createElement("div");
+          card.className = "check-item" + (isDone ? " is-done" : "");
+          card.innerHTML = `
+            <div class="check-box-vis">${isDone ? "✓" : ""}</div>
+            <div>
+              <p class="check-title">${item.title}</p>
+              <p class="check-sub">${item.sub}</p>
+            </div>
+          `;
+          card.addEventListener("click", () => {
+            state.shutdownDone[item.id] = !state.shutdownDone[item.id];
+            saveState();
+            renderShutdown();
+          });
+          wrap.appendChild(card);
+        });
+        document.getElementById("tab-shutdown-sub").textContent = `${doneCount}/${SHUTDOWN_STEPS.length} checks`;
+      }
+
+      document.getElementById("btn-speak-shutdown").addEventListener("click", () => {
+        const remaining = SHUTDOWN_STEPS.filter((s) => !state.shutdownDone[s.id]);
+        const list = remaining.length ? remaining : SHUTDOWN_STEPS;
+        speakText("Workshop shutdown check. " + list.map((s) => `${s.title}. ${s.sub}`).join(" "));
+      });
+
+      document.getElementById("btn-reset-shutdown").addEventListener("click", () => {
+        state.shutdownDone = {};
+        saveState();
+        renderShutdown();
+        showToast("Shutdown checks reset");
+      });
+
+      document.getElementById("btn-shutdown-log").addEventListener("click", async () => {
+        const checked = SHUTDOWN_STEPS.filter((s) => state.shutdownDone[s.id]);
+        const missing = SHUTDOWN_STEPS.filter((s) => !state.shutdownDone[s.id]);
+        if (checked.length === 0) {
+          showToast("Tick the physical checks you completed first.");
+          return;
+        }
+        if (missing.length > 0) {
+          showToast(`${missing.length} safety check(s) still unticked — tick all 5 before logging safe!`);
+          return;
+        }
+        try {
+          const stRes = await fetch("/api/state", { headers: getPinHeader() });
+          if (!stRes.ok) throw new Error(`State HTTP ${stRes.status}`);
+          const st = await stRes.json();
+          const activeThread = (st.roomState && st.roomState.activeThreadId) || st.defaultThreadId || "";
+          const chatRes = await fetch("/api/chat/send", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", ...getPinHeader() },
+            body: JSON.stringify({
+              conversationId: activeThread,
+              message: "[Workshop Shutdown Verified · 5/5] " + checked.map((c) => c.title).join(" · "),
+            }),
+          });
+          if (!chatRes.ok) throw new Error(`Send HTTP ${chatRes.status}`);
+          showToast("All 5 shutdown checks logged to agy — goodnight workshop!");
+        } catch (err) {
+          showToast(`Could not log shutdown to agy: ${err.message}`);
+        }
+      });
+
+      // Radio 4 Debriefs Tab
+      async function loadRadioTracks() {
+        try {
+          const res = await fetch("/api/state", { headers: getPinHeader() });
+          const st = await res.json();
+          state.radioTracks = Array.isArray(st.audio) ? st.audio : [];
+          document.getElementById("tab-radio-sub").textContent = `${state.radioTracks.length} debriefs`;
+          renderRadioList();
+        } catch (_) {
+          document.getElementById("radio-list").innerHTML = '<div class="progress-card">Unable to load Radio 4 debriefs.</div>';
+        }
+      }
+
+      function renderRadioList() {
+        const wrap = document.getElementById("radio-list");
+        wrap.innerHTML = "";
+        if (!state.radioTracks.length) {
+          wrap.innerHTML = '<div class="progress-card">No Radio 4 debrief WAV files found yet.</div>';
+          return;
+        }
+        const audioEl = document.getElementById("radio-audio");
+        const nowBox = document.getElementById("radio-now-box");
+        const nowTitle = document.getElementById("radio-now-title");
+
+        state.radioTracks.forEach((tr) => {
+          const row = document.createElement("div");
+          const playing = state.activeRadioUrl === tr.url;
+          row.className = "radio-item" + (playing ? " is-playing" : "");
+          const metaLine = [tr.date, tr.sizeHuman, tr.duration].filter(Boolean).join(" · ") || "BBC Radio 4 Debrief";
+          const metaWrap = document.createElement("div");
+          metaWrap.className = "radio-meta";
+          const titleP = document.createElement("p");
+          titleP.className = "radio-title";
+          titleP.textContent = tr.title || tr.filename || "Debrief";
+          const subP = document.createElement("p");
+          subP.className = "radio-sub";
+          subP.textContent = metaLine;
+          metaWrap.appendChild(titleP);
+          metaWrap.appendChild(subP);
+
+          const playBtn = document.createElement("button");
+          playBtn.className = "chip-btn" + (playing ? " is-on" : "");
+          playBtn.type = "button";
+          playBtn.style.cssText = "min-height:46px;padding:10px 15px;";
+          playBtn.textContent = playing ? "Playing" : "▶ Play";
+          row.appendChild(metaWrap);
+          row.appendChild(playBtn);
+          playBtn.addEventListener("click", () => {
+            state.activeRadioUrl = tr.url;
+            nowBox.hidden = false;
+            nowTitle.textContent = tr.title || tr.filename;
+            audioEl.src = tr.url;
+            audioEl.play().catch(() => {});
+            renderRadioList();
+          });
+          wrap.appendChild(row);
+        });
+      }
+
+      // Keyboard, D-pad & Bluetooth foot-pedal / page-turner hands-free controls!
+      // PageDown = Mark Pass & Next, PageUp = Prev Step, Enter / Space = Read Step Aloud
+      window.addEventListener("keydown", (ev) => {
+        if (ev.target && /INPUT|TEXTAREA/.test(ev.target.tagName)) return;
+        if (state.tab !== "bringup") return;
+        if (ev.key === "ArrowRight") { ev.preventDefault(); document.getElementById("btn-next").click(); }
+        else if (ev.key === "ArrowLeft" || ev.key === "PageUp") { ev.preventDefault(); document.getElementById("btn-prev").click(); }
+        else if (ev.key === "PageDown") { ev.preventDefault(); document.getElementById("btn-pass-next").click(); }
+        else if (ev.key === " " || ev.key === "Enter") { ev.preventDefault(); speakCurrentStep(); }
+      });
+
+      // Init
+      loadSaved();
+      syncThemeBtn();
+      renderShutdown();
+      loadBringupSheet().catch((err) => {
+        document.getElementById("step-probe").textContent = `Could not parse bring-up sheet: ${err.message}`;
+      });
+      loadRadioTracks();
+    })();
+  </script>
+</body>
+</html>

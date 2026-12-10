@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Tuesday Bench Report — Curing Six-Volt Arm Droop &amp; Retract Bounce · Crozier No. 1 · 8 Dec 2026</title>
+<style>
+  @font-face {
+    font-family: "IM Fell English";
+    src: url("saturday_crozier_assets/fonts/im-fell-english-latin-400-normal.woff2") format("woff2");
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: "IM Fell English";
+    src: url("saturday_crozier_assets/fonts/im-fell-english-latin-400-italic.woff2") format("woff2");
+    font-weight: 400; font-style: italic; font-display: swap;
+  }
+  @font-face {
+    font-family: "IM Fell English SC";
+    src: url("saturday_crozier_assets/fonts/im-fell-english-sc-latin-400-normal.woff2") format("woff2");
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: "Libre Caslon Text";
+    src: url("saturday_crozier_assets/fonts/libre-caslon-text-latin-400-normal.woff2") format("woff2");
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: "Libre Caslon Text";
+    src: url("saturday_crozier_assets/fonts/libre-caslon-text-latin-400-italic.woff2") format("woff2");
+    font-weight: 400; font-style: italic; font-display: swap;
+  }
+  @font-face {
+    font-family: "Libre Caslon Text";
+    src: url("saturday_crozier_assets/fonts/libre-caslon-text-latin-700-normal.woff2") format("woff2");
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: "Familjen Grotesk";
+    src: url("saturday_crozier_assets/fonts/familjen-grotesk-latin-wght-normal.woff2") format("woff2");
+    font-weight: 400 700; font-style: normal; font-display: swap;
+  }
+
+  :root {
+    --paper: #F5F3EE;
+    --card: #FAF9F5;
+    --linen: #EFECE4;
+    --ink: #153450;
+    --ink-body: #24384D;
+    --muted: #58697B;
+    --plate: #143D6B;
+    --clay: #C96442;
+    --clay-soft: rgba(201, 100, 66, 0.11);
+    --moss: #4A6B22;
+    --moss-soft: rgba(74, 107, 34, 0.11);
+    --ochre: #D9AE35;
+    --ochre-soft: rgba(217, 174, 53, 0.17);
+    --amber: #D68A44;
+    --amber-soft: rgba(214, 138, 68, 0.14);
+    --rust: #7A2C18;
+    --rust-soft: rgba(122, 44, 24, 0.11);
+    --rule: rgba(21, 52, 80, 0.14);
+    --rule-strong: rgba(21, 52, 80, 0.28);
+    --serif: "Libre Caslon Text", Georgia, "Times New Roman", serif;
+    --brand: "IM Fell English", Georgia, serif;
+    --sc: "IM Fell English SC", "IM Fell English", Georgia, serif;
+    --sans: "Familjen Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  html[data-theme="print"] {
+    --paper: #102033;
+    --card: #162A42;
+    --linen: #1B334F;
+    --ink: #EFECE4;
+    --ink-body: #DCE4EE;
+    --muted: #9CB0C6;
+    --plate: #8CB6E0;
+    --clay: #E08262;
+    --clay-soft: rgba(224, 130, 98, 0.16);
+    --moss: #8FBC56;
+    --moss-soft: rgba(143, 188, 86, 0.16);
+    --ochre: #E6C35A;
+    --ochre-soft: rgba(230, 195, 90, 0.18);
+    --amber: #E5A260;
+    --amber-soft: rgba(229, 162, 96, 0.17);
+    --rust: #E0826A;
+    --rust-soft: rgba(224, 130, 106, 0.18);
+    --rule: rgba(239, 236, 228, 0.15);
+    --rule-strong: rgba(239, 236, 228, 0.30);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink-body);
+    font-family: var(--sans); font-size: 15.5px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased; position: relative;
+  }
+  body::before {
+    content: ""; position: fixed; inset: -2px;
+    background-image: url("saturday_crozier_assets/img/paper_smith.png");
+    background-size: 420px; opacity: 0.20; mix-blend-mode: soft-light;
+    pointer-events: none; z-index: 0;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px 72px; position: relative; z-index: 1; }
+  a { color: var(--plate); text-decoration-color: var(--rule-strong); text-underline-offset: 3px; }
+  a:hover { color: var(--clay); }
+  abbr[title] { text-decoration: underline dotted var(--muted); text-underline-offset: 3px; cursor: help; }
+  code {
+    font-family: var(--mono); font-size: 0.88em;
+    background: var(--linen); color: var(--ink);
+    padding: 1px 5px; border-radius: 4px; border: 1px solid var(--rule);
+  }
+
+  /* Masthead */
+  header.masthead { padding: 26px 0 18px; }
+  .mast-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    font-family: var(--sans); font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 14px;
+  }
+  .mast-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--rule-strong); color: var(--ink);
+    font-family: var(--sans); font-weight: 600; font-size: 11.5px; letter-spacing: 0.02em;
+  }
+  .dot-moss { width: 8px; height: 8px; border-radius: 50%; background: var(--moss); display: inline-block; }
+  .theme-btn {
+    cursor: pointer; background: var(--card); color: var(--ink); border: 1px solid var(--rule-strong);
+    border-radius: 999px; padding: 4px 12px; font-family: var(--sans); font-size: 11.5px; font-weight: 600;
+  }
+  .theme-btn:hover { background: var(--linen); }
+
+  .mast-title-row {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px;
+    padding-bottom: 14px; border-bottom: 3px solid var(--ink);
+    box-shadow: 0 4px 0 -3px var(--paper), 0 5px 0 -3px var(--ink);
+  }
+  .mast-mark {
+    width: 60px; height: 60px; padding: 6px; background: var(--card);
+    border: 1px solid var(--rule-strong); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mast-mark img { width: 100%; height: 100%; object-fit: contain; }
+  html[data-theme="print"] .mast-mark img { filter: invert(0.92) hue-rotate(180deg); }
+  .mast-title h1 {
+    font-family: var(--brand); font-style: italic; font-size: clamp(1.9rem, 4vw, 2.75rem);
+    margin: 0; line-height: 1.08; color: var(--ink); font-weight: 400;
+  }
+  .mast-sub { font-family: var(--serif); font-style: italic; color: var(--muted); font-size: 15px; margin-top: 4px; }
+  .mast-meta { text-align: right; font-family: var(--sans); font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .dateline {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    padding: 9px 0 10px; border-bottom: 1px solid var(--rule-strong);
+    font-size: 12.5px; color: var(--muted);
+  }
+  .motto { font-family: var(--sc); letter-spacing: 0.06em; color: var(--ink); font-size: 13.5px; }
+
+  .jump-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 6px; font-family: var(--sans); font-size: 12.5px; }
+  .jump-bar a {
+    text-decoration: none; background: var(--card); border: 1px solid var(--rule-strong);
+    color: var(--ink); padding: 4px 11px; border-radius: 999px; font-weight: 600;
+  }
+  .jump-bar a:hover { background: var(--linen); color: var(--clay); }
+
+  /* Radio 4 Audio Card */
+  .audio-card {
+    margin-top: 16px; background: var(--card); border: 1px solid var(--rule-strong);
+    border-left: 5px solid var(--plate); border-radius: var(--radius); padding: 14px 18px;
+    display: grid; grid-template-columns: 1fr auto; gap: 10px 18px; align-items: center;
+  }
+  .audio-title { font-family: var(--sc); font-size: 1.08rem; color: var(--ink); margin: 0 0 2px; }
+  .audio-desc { font-size: 13px; color: var(--muted); margin: 0; }
+  .audio-card audio { width: 320px; max-width: 100%; height: 38px; }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+    margin: 22px 0 28px;
+  }
+  .kpi {
+    background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius);
+    padding: 16px 16px 14px; border-top: 3px solid var(--plate);
+  }
+  .kpi.good { border-top-color: var(--moss); }
+  .kpi.clay { border-top-color: var(--clay); }
+  .kpi-label {
+    font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted); font-weight: 600; margin-bottom: 6px;
+  }
+  .kpi-val {
+    font-family: var(--serif); font-size: 1.55rem; line-height: 1.15;
+    color: var(--ink); font-variant-numeric: tabular-nums;
+  }
+  .kpi-sub { font-size: 12.5px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+  .kpi-sub strong { color: var(--ink); }
+
+  /* Sections */
+  section { margin-top: 34px; }
+  .sec-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    border-bottom: 1px solid var(--rule-strong); padding-bottom: 7px; margin-bottom: 16px;
+  }
+  .sec-head h2 {
+    font-family: var(--serif); font-weight: 400; font-size: 1.5rem; letter-spacing: -0.02em;
+    margin: 0; color: var(--ink);
+  }
+  .sec-num { font-family: var(--brand); font-style: italic; color: var(--clay); margin-right: 8px; }
+  .sec-kicker { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+
+  .lead-copy {
+    font-family: var(--serif); font-size: 16.5px; line-height: 1.72; color: var(--ink-body);
+    margin: 0 0 18px; max-width: 82ch;
+  }
+
+  /* Plates & Media */
+  .plate-box {
+    background: var(--card); border: 1px solid var(--rule-strong); border-radius: var(--radius);
+    overflow: hidden; margin-bottom: 18px;
+  }
+  .plate-bar {
+    background: #143D6B; color: #EEF2F4; padding: 9px 14px;
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;
+    font-size: 12.5px;
+  }
+  .plate-fig { font-family: var(--brand); font-style: italic; font-size: 15px; color: #FFFFFF; }
+  .plate-cap { color: rgba(238, 242, 244, 0.88); font-family: var(--sans); }
+  .plate-media { background: #0C1A2A; padding: 0; line-height: 0; }
+  .plate-media video, .plate-media img { width: 100%; height: auto; display: block; }
+  .plate-media.paper-bg { background: var(--card); padding: 10px; }
+  .plate-note {
+    padding: 11px 15px; font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--rule);
+    background: var(--card);
+  }
+  .plate-note strong { color: var(--ink); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+  /* Editorial cards */
+  .card {
+    background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius);
+    padding: 17px 18px;
+  }
+  .card h3 {
+    font-family: var(--serif); font-weight: 400; font-size: 1.15rem; margin: 0 0 8px;
+    color: var(--ink); letter-spacing: -0.01em;
+  }
+  .card p { margin: 0 0 10px; font-size: 14.5px; }
+  .card p:last-child { margin-bottom: 0; }
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase; padding: 2px 8px; border-radius: 999px; vertical-align: middle;
+  }
+  .b-moss { background: var(--moss-soft); color: var(--moss); border: 1px solid rgba(74,107,34,0.28); }
+  .b-clay { background: var(--clay-soft); color: var(--clay); border: 1px solid rgba(201,100,66,0.32); }
+  .b-amber { background: var(--amber-soft); color: var(--rust); border: 1px solid rgba(214,138,68,0.35); }
+  .b-plate { background: rgba(20, 61, 107, 0.10); color: var(--plate); border: 1px solid var(--rule-strong); }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto; background: var(--card); border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+  }
+  table {
+    width: 100%; border-collapse: collapse; font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  th, td {
+    padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  th {
+    background: var(--linen); color: var(--ink); font-weight: 700; font-size: 12px;
+    text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap;
+  }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  tr.row-base { background: var(--rust-soft); }
+  tr.row-prod { background: var(--moss-soft); font-weight: 600; }
+  tr.row-prod td:first-child { border-left: 4px solid var(--moss); }
+  tr.row-base td:first-child { border-left: 4px solid var(--rust); }
+
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .fbtn {
+    cursor: pointer; background: var(--card); color: var(--ink);
+    border: 1px solid var(--rule-strong); border-radius: 999px;
+    padding: 4px 12px; font-family: var(--sans); font-size: 12px; font-weight: 600;
+  }
+  .fbtn.active { background: #143D6B; color: #EEF2F4; border-color: #143D6B; }
+
+  /* Callouts & code blocks */
+  .callout {
+    background: var(--card); border: 1px solid var(--rule-strong);
+    border-left: 4px solid var(--moss); border-radius: var(--radius);
+    padding: 15px 18px; margin-top: 14px;
+  }
+  .callout.amber { border-left-color: var(--amber); }
+  .callout.clay { border-left-color: var(--clay); }
+  .callout h4 {
+    margin: 0 0 6px; font-family: var(--serif); font-weight: 700; font-size: 1rem; color: var(--ink);
+  }
+  pre.cmd {
+    background: #102033; color: #E9EEF0; padding: 14px 16px; border-radius: var(--radius-sm);
+    overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.55;
+    border: 1px solid rgba(238, 242, 244, 0.14); margin: 10px 0 0;
+  }
+
+  /* Audit list */
+  .audit-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .audit-list li {
+    background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius-sm);
+    padding: 11px 14px; font-size: 14px;
+  }
+  .audit-list strong { color: var(--ink); }
+
+  /* Glossary */
+  dl.glossary {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; margin: 0;
+  }
+  .gloss-item {
+    background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius-sm);
+    padding: 11px 14px;
+  }
+  .gloss-item dt { font-weight: 700; color: var(--ink); font-size: 13.5px; margin-bottom: 3px; }
+  .gloss-item dd { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+  footer {
+    margin-top: 42px; padding-top: 16px; border-top: 1px solid var(--rule-strong);
+    font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px;
+  }
+
+  @media (max-width: 900px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: 1fr; }
+    .audio-card { grid-template-columns: 1fr; }
+    .audio-card audio { width: 100%; }
+  }
+  @media (max-width: 680px) {
+    .wrap { padding: 0 14px 56px; }
+    .mast-title-row { grid-template-columns: auto 1fr; }
+    .mast-meta { grid-column: 1 / -1; text-align: left; }
+    .kpi-grid, .grid-2, dl.glossary { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="mast-top">
+      <span>Crozier No. 1 · Living-Room Bench Field Note · St Briavels</span>
+      <div class="mast-controls">
+        <span class="pill"><span class="dot-moss"></span>Arm Safe &amp; Cool-Parked · 21 °C · 0.0 mA</span>
+        <span class="pill">Commit <code>0115feb</code></span>
+        <button class="theme-btn" id="themeBtn" type="button">Switch to Print Mode</button>
+      </div>
+    </div>
+
+    <div class="mast-title-row">
+      <div class="mast-mark">
+        <img src="saturday_crozier_assets/img/one_detail.svg" alt="Crozier botanical fern-crozier mark">
+      </div>
+      <div class="mast-title">
+        <h1>Curing Six-Volt Arm Droop &amp; Retract Bounce</h1>
+        <div class="mast-sub">Gravity compensation, zero-bounce motion planning, safe cool park &amp; three-round adversarial sign-off</div>
+      </div>
+      <div class="mast-meta">
+        <strong>Tuesday 8 December 2026</strong><br>
+        6.0 V Inverted SO-101 + Cutter v2.3<br>
+        Branch <code>work-2026-11-09</code>
+      </div>
+    </div>
+
+    <div class="dateline">
+      <span class="motto">filix curvis invisa aratris</span>
+      <span>10 live hardware benchmarks (<code>B0</code>–<code>B9</code>) · 169 unit tests · 0 critical / 0 major audit findings</span>
+    </div>
+
+    <nav class="jump-bar" aria-label="Report sections">
+      <a href="#before-after">Before vs After</a>
+      <a href="#root-causes">3 Root Causes</a>
+      <a href="#telemetry">Telemetry Plates</a>
+      <a href="#ablation">B0–B9 Ablation</a>
+      <a href="#audit">Safety Audit &amp; Park</a>
+      <a href="#vision-b16">Vision B16</a>
+      <a href="#next-cut">Next Cut &amp; Open Choices</a>
+      <a href="#glossary">Glossary</a>
+    </nav>
+
+    <div class="audio-card">
+      <div>
+        <div class="audio-title">BBC Radio 4 Bench Debrief · 2 min 11 sec</div>
+        <p class="audio-desc">Single-narrator spoken summary covering the three root causes of droop and bounce, the live <code>B0</code> vs <code>B9</code> results, the three-round safety audit, and the vision hold.</p>
+      </div>
+      <audio controls preload="metadata" src="Crozier_Gravity_Comp_and_Damping_2026-12-08_Debrief.wav">
+        Your browser does not support embedded audio.
+      </audio>
+    </div>
+  </header>
+
+  <section aria-label="Headline bench results">
+    <p class="lead-copy">
+      This morning you spotted two stubborn flaws in the bench replay twin: when Crozier’s six-volt inverted arm reached far forward it drooped well below the planned cutting line, and when it lifted back out of extension it snapped into a jerky up-and-down bounce. Over ten live hardware benchmarks on the real arm today, we isolated all three root causes, fixed them in production code, put every line through three independent adversarial safety audits, and verified the result live on the bench.
+    </p>
+
+    <div class="kpi-grid">
+      <div class="kpi good">
+        <div class="kpi-label">Extended Cut-Height Droop (<abbr title="Root-Mean-Square Error: average magnitude of vertical height error across cut holds">RMSE</abbr>)</div>
+        <div class="kpi-val">30.8 &rarr; 2.6 mm</div>
+        <div class="kpi-sub"><strong>11.8&times; reduction</strong> across cut holds; deepest reach improved from <code>-28.4 mm</code> to <code>+1.3 mm</code>.</div>
+      </div>
+      <div class="kpi good">
+        <div class="kpi-label">Retract-From-Extension Bounce</div>
+        <div class="kpi-val">16.1 &rarr; 0.0 mm</div>
+        <div class="kpi-sub"><strong>Zero bounce dips</strong> across the entire 11-waypoint sweep (down from <code>[5.9, 16.1] mm</code> dips in <code>B0</code>).</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Minimum Floor Clearance</div>
+        <div class="kpi-val">46.8 &rarr; 91.7 mm</div>
+        <div class="kpi-sub"><strong>+44.9 mm extra clearance</strong> above the worktable during low passes; dynamic lift sag cut 3.5&times;.</div>
+      </div>
+      <div class="kpi clay">
+        <div class="kpi-label">Peak &amp; Resting Servo State</div>
+        <div class="kpi-val">39 °C / 21 °C</div>
+        <div class="kpi-sub"><strong>39.0 °C peak</strong> under load; resting in overhead cool park at <strong>20–22 °C &amp; 0.0 mA</strong>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: BEFORE VS AFTER -->
+  <section id="before-after">
+    <div class="sec-head">
+      <h2><span class="sec-num">I.</span>Before vs After on the Real Six-Volt Arm</h2>
+      <span class="sec-kicker">Waypoint-synchronised live webcam &amp; encoder overlay</span>
+    </div>
+
+    <div class="plate-box">
+      <div class="plate-bar">
+        <span class="plate-fig">Film Plate I.</span>
+        <span class="plate-cap">B0 baseline (left) vs B9 certified production (right) · 11 waypoints · Z target 105 mm · 23.1 s</span>
+      </div>
+      <div class="plate-media">
+        <video controls playsinline preload="metadata" poster="gravity_comp_2026-12-08_assets/snap_before_after_deep_cut.jpg">
+          <source src="run-videos/Crozier_Gravity_Comp_Before_After_2026-12-08.mp4" type="video/mp4">
+          Your browser does not support embedded MP4 video.
+        </video>
+      </div>
+      <div class="plate-note">
+        <strong>How to read the video:</strong> Both halves are synchronised waypoint-for-waypoint using the same 15 Hz control loop and 11-pose test routine. Watch the cutter height bar on each side: on the left (<code>B0</code>), the blade nose dips deeply below the target line at full reach and shudders on the way back up; on the right (<code>B9</code>), the cutter tracks level within a few millimetres and lifts cleanly without a single downward rebound.
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="plate-box">
+        <div class="plate-bar">
+          <span class="plate-fig">Fig. I-a.</span>
+          <span class="plate-cap">Deepest cut hold (forward reach)</span>
+        </div>
+        <div class="plate-media">
+          <img src="gravity_comp_2026-12-08_assets/snap_before_after_deep_cut.jpg" alt="Side-by-side comparison at deepest forward cut hold: B0 droops 25.0 mm while B9 holds within 1.5 mm">
+        </div>
+        <div class="plate-note">
+          <strong>B0:</strong> target <code>97.7 mm</code>, actual <code>72.6 mm</code> (<code>-25.0 mm</code> droop).<br>
+          <strong>B9:</strong> target <code>100.4 mm</code>, actual <code>98.8 mm</code> (<code>-1.5 mm</code> — visibly higher and level).
+        </div>
+      </div>
+
+      <div class="plate-box">
+        <div class="plate-bar">
+          <span class="plate-fig">Fig. I-b.</span>
+          <span class="plate-cap">High lift out of extended reach</span>
+        </div>
+        <div class="plate-media">
+          <img src="gravity_comp_2026-12-08_assets/snap_before_after_high_lift.jpg" alt="Side-by-side comparison during high lift out of extension: B0 sags 48.1 mm with 12.9 degrees elbow lag while B9 holds -10.2 mm with 6.4 degrees lag">
+        </div>
+        <div class="plate-note">
+          <strong>B0:</strong> target <code>106.4 mm</code>, actual <code>58.3 mm</code> (<code>-48.1 mm</code> sag, <code>12.9°</code> elbow lag).<br>
+          <strong>B9:</strong> target <code>131.1 mm</code>, actual <code>120.9 mm</code> (<code>-10.2 mm</code>, <code>6.4°</code> elbow lag, zero dip).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: THREE ROOT CAUSES -->
+  <section id="root-causes">
+    <div class="sec-head">
+      <h2><span class="sec-num">II.</span>Three Root Causes &amp; Production Fixes</h2>
+      <span class="sec-kicker">Why the arm drooped, bounced, and ran warm at idle</span>
+    </div>
+
+    <div class="grid-3">
+      <article class="card">
+        <span class="badge b-moss">Fix 1 · Static Droop</span>
+        <h3>Quarter-Stiffness Servo Defaults &amp; Gravity Torque</h3>
+        <p>
+          The LeRobot driver cuts the STS3215 servo’s <abbr title="Proportional gain (P): how hard the motor pushes per degree of position error">proportional gain</abbr> in half from factory <code>P = 32</code> down to <code>P = 16</code>, leaving the arm with roughly a quarter of its factory holding stiffness at six volts. Under the weight of Cutter v2.3 at full reach, the shoulder, elbow, and wrist joints simply sagged <code>28–45 mm</code> below the ghost.
+        </p>
+        <p>
+          <strong>Production fix:</strong> Write temporary <abbr title="Random-Access Memory: volatile servo settings cleared automatically on power-cycle or clean exit, leaving factory EEPROM untouched">RAM</abbr>-only gains <code>P = 32, D = 8, I = 0</code> (with <code>Lock = 1</code> verified on every write — the sweet spot before <code>D = 4</code> heats to <code>66 °C</code>), paired with a 26-pose gravity-torque <abbr title="Feed-forward: adding the predicted gravity sag before the motor lags, rather than waiting for an error">feed-forward</abbr> model (<code>gravity_comp_6v_v23_p32.json</code>). Across 26 workspace poses, 5-fold cross-validated height error fell <strong>9.2&times;</strong> (<code>21.94 &rarr; 2.39 mm</code>).
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="badge b-clay">Fix 2 · Retract Bounce</span>
+        <h3>Motion-Planner Pass-Through Reversals &amp; Splice Spikes</h3>
+        <p>
+          Surprisingly, the jerky lift bounce wasn’t just mechanical sag. Running a 50 Hz unsmoothed control ceiling (<code>B4</code>) had zero bounce, whereas our 15 Hz <abbr title="Ruckig: our online jerk-limited trajectory generator that smooths velocity, acceleration, and jerk between commands">Ruckig</abbr> planner had three subtle bugs in moving pass-through mode: <code>Phase+Discrete</code> stretched segments 4&times; and commanded brief <code>-12.4 deg/s</code> backward reversals; <code>No+Discrete</code> triggered planner failures; and concatenating the move and brake curves introduced a <strong>5.25&times; acceleration spike</strong> at the splice.
+        </p>
+        <p>
+          <strong>Production fix:</strong> Switched moving pass-through to <code>Time + Continuous</code>, unified move and brake sampling onto a single time grid (<code>_sample_move_and_brake</code>), added exact finite-jerk target-velocity shaping (<code>_shape_tv</code>), and added a monotone reversal guard. Result: <strong>zero bounce dips</strong>, zero planner errors, and <code>1.000&times;</code> strict limit adherence.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="badge b-plate">Fix 3 · Idle Heat</span>
+        <h3>Balanced Overhead Cool Park</h3>
+        <p>
+          In the old low tucked park pose, the shoulder and elbow servos fought gravity continuously even while idle, sitting at <code>38 °C</code> and drawing <code>166 mA</code>.
+        </p>
+        <p>
+          <strong>Production fix:</strong> Added <code>--cool-park</code> (resting near upright overhead at <code>[0, 40, 70, -50, -90]°</code>, or balanced overhead park), staged safely via high-retract waypoints verified across <strong>270 / 270</strong> workspace starting poses with automatic fallback to standard park if any check fails. Resting servos dropped to room temperature (<strong>20–22 °C</strong>) and <strong>0.0 mA</strong>.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 3: TELEMETRY PLATES -->
+  <section id="telemetry">
+    <div class="sec-head">
+      <h2><span class="sec-num">III.</span>Measured Telemetry Plates</h2>
+      <span class="sec-kicker">Live encoder &amp; forward-kinematics traces on the 6.0 V bench arm</span>
+    </div>
+
+    <div class="plate-box">
+      <div class="plate-bar">
+        <span class="plate-fig">Fig. II.</span>
+        <span class="plate-cap">Commanded vs measured cutter height across the full 11-waypoint cycle</span>
+      </div>
+      <div class="plate-media paper-bg">
+        <img src="gravity_comp_2026-12-08_assets/fig1_before_after_height_and_bounce.png" alt="Plot of commanded versus measured cutter height showing dramatic droop reduction from B0 baseline to gravity-compensated stack">
+      </div>
+      <div class="plate-note">
+        <strong>Note on final production run <code>B9</code>:</strong> These three engineering figures were plotted immediately after pre-audit run <code>B8</code> (which still had a single residual <code>7.0 mm</code> lift dip). Following the three-round safety audit’s <code>Time+Continuous</code> &amp; finite-jerk planner upgrade, final live run <code>B9</code> removed that last dip completely (<code>lift_bounce_dips = []</code>, <code>cut RMSE = 2.61 mm</code>, <code>lift min dZ = -15.1 mm</code>, <code>peak = 39.0 °C</code>).
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="plate-box">
+        <div class="plate-bar">
+          <span class="plate-fig">Fig. III.</span>
+          <span class="plate-cap">26-pose calibration sweep &amp; ablation progression</span>
+        </div>
+        <div class="plate-media paper-bg">
+          <img src="gravity_comp_2026-12-08_assets/fig2_ablation_and_sweep.png" alt="26-pose calibration fit and ablation bar chart across runs">
+        </div>
+        <div class="plate-note">
+          Joint-torque regression (<code>k = [0, 4.031, 1.871, 2.040, 0] deg/N·m</code>, deadband <code>c = [0, 0, 0.626, 0.162, 0]°</code>) reduces 26-pose cross-validated height error from <code>21.94 mm</code> to <code>2.39 mm</code>.
+        </div>
+      </div>
+
+      <div class="plate-box">
+        <div class="plate-bar">
+          <span class="plate-fig">Fig. IV.</span>
+          <span class="plate-cap">Ruckig pass-through lag &amp; retract-segment forensics</span>
+        </div>
+        <div class="plate-media paper-bg">
+          <img src="gravity_comp_2026-12-08_assets/fig3_ruckig_lag_and_retract.png" alt="Elbow and wrist lag during lift-retract showing how planner modes affect vertical bounce">
+        </div>
+        <div class="plate-note">
+          Isolates why 15 Hz <code>Phase+Discrete</code> lagged by <code>16°</code> on elbow and <code>18°</code> on wrist during retract, and how continuous-time pass-through closes the gap while keeping smooth 50 Hz streaming.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: FULL B0-B9 ABLATION TABLE -->
+  <section id="ablation">
+    <div class="sec-head">
+      <h2><span class="sec-num">IV.</span>Full Live Hardware Ablation (<code>B0</code>–<code>B9</code>)</h2>
+      <span class="sec-kicker">All 10 runs on the real 6.0 V arm · 11 waypoints · 0 aborts · unified metric pipeline</span>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Filter ablation rows">
+      <button class="fbtn active" type="button" data-filter="all">All 10 Runs (B0–B9)</button>
+      <button class="fbtn" type="button" data-filter="key">Key Milestones (B0, B1, B3, B4, B9)</button>
+      <button class="fbtn" type="button" data-filter="planner">15 Hz Planner Evolution (B0, B6–B9)</button>
+    </div>
+
+    <div class="table-wrap">
+      <table id="ablationTable">
+        <thead>
+          <tr>
+            <th>Run</th>
+            <th>Control Stack</th>
+            <th class="num">Cut RMSE</th>
+            <th class="num">Deep dZ</th>
+            <th class="num">Lift Min dZ</th>
+            <th>Bounce Dips</th>
+            <th class="num">Elb Lag</th>
+            <th class="num">Wrist Lag</th>
+            <th class="num">Min Z</th>
+            <th class="num">Peak Temp</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-base" data-groups="all key planner">
+            <td><strong>B0</strong></td>
+            <td>15 Hz traj, <code>P=16 D=32</code>, GravFF OFF <em>(Run #78 baseline)</em></td>
+            <td class="num">30.75 mm</td>
+            <td class="num">-28.4 mm</td>
+            <td class="num">-52.9 mm</td>
+            <td><code>[5.9, 16.1] mm</code></td>
+            <td class="num">15.78°</td>
+            <td class="num">21.35°</td>
+            <td class="num">46.8 mm</td>
+            <td class="num">40.0 °C</td>
+          </tr>
+          <tr data-groups="all key">
+            <td><strong>B1</strong></td>
+            <td>15 Hz traj, <code>P=16 D=32</code>, GravFF ON <em>(gravity comp only)</em></td>
+            <td class="num">2.09 mm</td>
+            <td class="num">+1.3 mm</td>
+            <td class="num">-26.2 mm</td>
+            <td><code>[3.0] mm</code></td>
+            <td class="num">12.52°</td>
+            <td class="num">20.65°</td>
+            <td class="num">85.4 mm</td>
+            <td class="num">41.0 °C</td>
+          </tr>
+          <tr data-groups="all">
+            <td><strong>B2</strong></td>
+            <td>50 Hz traj, <code>P=32 D=8</code>, GravFF OFF <em>(stiffer PID only)</em></td>
+            <td class="num">15.76 mm</td>
+            <td class="num">-15.9 mm</td>
+            <td class="num">-28.4 mm</td>
+            <td><code>[7.3, 10.1] mm</code></td>
+            <td class="num">10.34°</td>
+            <td class="num">16.36°</td>
+            <td class="num">67.0 mm</td>
+            <td class="num">52.0 °C</td>
+          </tr>
+          <tr data-groups="all key">
+            <td><strong>B3</strong></td>
+            <td>50 Hz traj, <code>P=32 D=8</code>, GravFF ON <em>(50 Hz smooth reference)</em></td>
+            <td class="num">2.26 mm</td>
+            <td class="num">+0.9 mm</td>
+            <td class="num">-13.9 mm</td>
+            <td><strong>0 dips</strong></td>
+            <td class="num">9.18°</td>
+            <td class="num">13.14°</td>
+            <td class="num">88.2 mm</td>
+            <td class="num">40.0 °C</td>
+          </tr>
+          <tr data-groups="all key">
+            <td><strong>B4</strong></td>
+            <td>50 Hz direct step, <code>P=32 D=8</code>, GravFF ON <em>(physical ceiling)</em></td>
+            <td class="num">1.89 mm</td>
+            <td class="num">+0.3 mm</td>
+            <td class="num">-10.7 mm</td>
+            <td><strong>0 dips</strong></td>
+            <td class="num">3.64°</td>
+            <td class="num">4.10°</td>
+            <td class="num">92.8 mm</td>
+            <td class="num">48.0 °C</td>
+          </tr>
+          <tr data-groups="all">
+            <td><strong>B5</strong></td>
+            <td>50 Hz direct step, <code>P=32 D=4</code>, GravFF ON <em>(too hot — rejected)</em></td>
+            <td class="num">1.45 mm</td>
+            <td class="num">-0.9 mm</td>
+            <td class="num">-10.6 mm</td>
+            <td><strong>0 dips</strong></td>
+            <td class="num">3.61°</td>
+            <td class="num">4.10°</td>
+            <td class="num">92.3 mm</td>
+            <td class="num">66.0 °C</td>
+          </tr>
+          <tr data-groups="all planner">
+            <td><strong>B6</strong></td>
+            <td>15 Hz traj+FF (<code>Phase+Discrete</code>), <code>P=32 D=8</code>, GravFF ON</td>
+            <td class="num">2.11 mm</td>
+            <td class="num">-1.1 mm</td>
+            <td class="num">-24.6 mm</td>
+            <td><code>[7.1, 6.3] mm</code></td>
+            <td class="num">16.04°</td>
+            <td class="num">18.19°</td>
+            <td class="num">81.9 mm</td>
+            <td class="num">40.0 °C</td>
+          </tr>
+          <tr data-groups="all planner">
+            <td><strong>B7</strong></td>
+            <td>15 Hz traj+FF (<code>No+Discrete</code>, 4 plan errors), <code>P=32 D=8</code>, GravFF ON</td>
+            <td class="num">2.33 mm</td>
+            <td class="num">-0.5 mm</td>
+            <td class="num">-22.9 mm</td>
+            <td><code>[5.4] mm</code></td>
+            <td class="num">17.35°</td>
+            <td class="num">12.23°</td>
+            <td class="num">88.9 mm</td>
+            <td class="num">41.0 °C</td>
+          </tr>
+          <tr data-groups="all planner">
+            <td><strong>B8</strong></td>
+            <td>15 Hz traj+FF (<code>No+Continuous</code>, pre-audit), <code>P=32 D=8</code>, GravFF ON</td>
+            <td class="num">2.25 mm</td>
+            <td class="num">+1.1 mm</td>
+            <td class="num">-19.8 mm</td>
+            <td><code>[7.0] mm</code></td>
+            <td class="num">7.49°</td>
+            <td class="num">8.89°</td>
+            <td class="num">86.4 mm</td>
+            <td class="num">45.0 °C</td>
+          </tr>
+          <tr class="row-prod" data-groups="all key planner">
+            <td><strong>B9</strong></td>
+            <td>15 Hz traj+FF (<code>Time+Cont</code> + finite-jerk + uniform grid + rev guard), <code>P=32 D=8</code>, GravFF ON <em>(CERTIFIED PROD)</em></td>
+            <td class="num">2.61 mm</td>
+            <td class="num">+1.3 mm</td>
+            <td class="num">-15.1 mm</td>
+            <td><strong>0 dips</strong></td>
+            <td class="num">9.93°</td>
+            <td class="num">15.85°</td>
+            <td class="num">91.7 mm</td>
+            <td class="num">39.0 °C</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 5: SAFETY AUDIT & HARDWARE SIGN-OFF -->
+  <section id="audit">
+    <div class="sec-head">
+      <h2><span class="sec-num">V.</span>Three-Round Adversarial Safety Audit &amp; End-of-Day Hardware Sign-Off</h2>
+      <span class="sec-kicker">Certified 0 Critical · 0 Major · 169 / 169 unit tests pass</span>
+    </div>
+
+    <p>
+      Because these changes touch live servo <abbr title="Proportional-Integral-Derivative motor controller gains">PID</abbr> registers, real-time motion planning, and park teardown on physical hardware, every modified file went through three rounds of independent adversarial diff auditing (using fresh-context Pro auditors because the separate Opus quota pool had hit its weekly cap). Every finding was closed, unit-tested, and re-verified on the final tree before live run <code>B9</code>:
+    </p>
+
+    <ul class="audit-list">
+      <li><strong>[CRITICAL &rarr; CLOSED] Move-to-brake splice acceleration spike (<code>motion.py</code>):</strong> Concatenating separate move and brake grids caused a <code>5.25&times; a_max</code> / <code>51.2&times; j_max</code> discontinuity. Fixed by sampling move and brake on a single uniform <code>dt</code> grid (<code>_sample_move_and_brake</code>); verified <code>vr = ar = jr = 1.000000</code> across 300 forced keepout stress trials.</li>
+      <li><strong>[CRITICAL &rarr; CLOSED] Teardown PID restore ordering (<code>bench_visual_servo_cut.py</code>):</strong> Restoring servo gains after <code>disable_torque()</code> risked writing while <code>Lock = 0</code> (EEPROM unlocked) or mid-air if parking aborted. Fixed exact teardown order: <code>cap.release() &rarr; streamer.pause() &rarr; restore_arm_ram_pid()</code> (only if <code>park_reached</code>, verifying <code>Lock == 1</code> and readback) &rarr; <code>disable_torque()</code> &rarr; <code>robot.disconnect()</code>.</li>
+      <li><strong>[CRITICAL &rarr; CLOSED] Overhead cool-park staging X-surge (<code>bench_visual_servo_cut.py</code>):</strong> Direct transition to overhead park failed the forward X-surge guard from some poses. Fixed via <code>high_retract_waypoints_q</code> + overhead pan staging (<strong>270 / 270</strong> workspace poses pass) plus automatic fallback to standard park in <code>finally:</code>.</li>
+      <li><strong>[CRITICAL &rarr; CLOSED] Snag/pinch crash path (<code>bench_visual_servo_cut.py</code>):</strong> Calling <code>grav_comp.reset()</code> when snagging triggered an <code>AttributeError</code>. Fixed to <code>grav_comp.reset_voltage_filter()</code>, zeroing <code>grav_alpha</code> and <code>last_dq_ff_deg</code> cleanly with a dedicated regression test.</li>
+      <li><strong>[MAJOR &rarr; CLOSED] Gravity pose-guard floor clearance (<code>bench_visual_servo_cut.py</code>):</strong> Checking <code>cut_z &lt; 45 mm</code> alone missed a <code>-6.3 mm</code> rear-link table contact when the cutter nose was still at <code>49.1 mm</code>. Added explicit <code>ground_clearance_flat &lt; 12 mm</code> rejection in <code>gravity_ff_pose_guard</code>.</li>
+      <li><strong>[MAJOR &rarr; CLOSED] Finite-jerk velocity shaping &amp; reversal guard (<code>motion.py</code>):</strong> Replaced infinite-jerk <code>_shape_tv</code> with exact finite-jerk <code>_min_dist_mono</code> and unconditional <code>|shaped| &le; |tv|</code> clamping (verified over <strong>2,000</strong> random bound trials, <strong>1,000</strong> reversal trials with 0 reversals, and <strong>300</strong> forced keepout trials). Also blocked jaw servo writes by both name and hardware ID <code>6</code> and clamped <code>Acceleration</code> to <code>[1, 254]</code> in <code>real_arm.py</code>.</li>
+    </ul>
+
+    <div class="callout">
+      <h4>Live End-of-Day Hardware Sign-Off (Verified via SSH + Webcam)</h4>
+      <p style="margin:0;">
+        Final live run <code>B9_prod_final</code> completed with <strong>0 aborts</strong>, <strong>1,740</strong> 50 Hz servo writes (<code>0</code> late, <code>0.265 ms</code> median write time, <code>6.19 ms</code> median plan time), and <code>ok=556, truncated=0, brake=0, unsafe=0, plan_errors=0</code>. Post-run register readback and webcam inspection confirmed Crozier No. 1 parked cleanly in overhead cool park (<code>[-0.3, 74.2, 49.5, -30.1, -89.8]°</code>), clear of the clamp and rug, with all six servos at <strong>20.0–22.0 °C</strong>, <strong>0.0 mA</strong>, <strong>6.00 V</strong>, <code>Lock = 1</code>, factory <code>P = 16, D = 32, I = 0</code> restored, and cutter jaw untouched (<code>5.99</code>). Code synced to <code>jetson-nano</code> and pushed to <code>origin/work-2026-11-09</code> as commit <code>0115feb</code> (<code>116/116</code> + <code>53/53</code> pytest pass).
+      </p>
+    </div>
+  </section>
+
+  <!-- SECTION 6: PARALLEL VISION B16 -->
+  <section id="vision-b16">
+    <div class="sec-head">
+      <h2><span class="sec-num">VI.</span>Parallel Vision Track: <code>B16</code> Calibration Polish (<code>wrist_v5_r5e</code>)</h2>
+      <span class="sec-kicker">1.13 Colab T4 compute units · 0 leakage · honest hold</span>
+    </div>
+
+    <div class="callout amber" style="margin-top:0;">
+      <h4>Decision: Hold <code>wrist_v4</code> · Keep <code>blind_lockbox_uk_v1</code> 100% Sealed</h4>
+      <p style="margin:0 0 8px;">
+        In parallel while testing the arm, the <code>B16=cls-polish</code> sub-mission completed on Google Colab (<code>1.13</code> compute units spent; <code>905.48</code> remaining; <code>0</code> active sessions). Reducing indoor jaw-only negative examples from <code>160</code> to <code>70</code> worked cleanly: bench runs 35–38 recall recovered to <strong>20 / 21</strong>, empty-mat false positives stayed at <strong>0 / 24</strong> (<code>max_conf = 0.0</code>), <code>bench8</code> stayed <strong>0 / 0</strong>, and validation hit new records (<code>F1@0.25 = 0.3857</code>, <code>pose_mAP50 = 0.4349</code>).
+      </p>
+      <p style="margin:0;">
+        However, the tiny 2.65-million-parameter <code>yolo11n-pose</code> backbone stalled on a knife-edge, clearing <strong>4 / 6</strong> non-blind promotion gates (Arm 2 epoch 20 passed Gates 2, 3, 4, and 6 with <code>0/0/0</code> protected-plant false positives and <code>F1@0.15 = 0.4641</code>, missing Gate 1 by just <code>-0.0018</code> F1 and Gate 5 by a single frame). Per our strict anti-cherry-picking rule, we honestly hold <code>wrist_v4</code> and keep the UK blind lockbox sealed. The clear next lever is stepping up to <code>yolo11s-pose</code> (9.7M parameters) on the exact same <code>wrist_v5_r5e</code> dataset.
+      </p>
+    </div>
+  </section>
+
+  <!-- SECTION 7: NEXT CUT & OPEN CHOICES -->
+  <section id="next-cut">
+    <div class="sec-head">
+      <h2><span class="sec-num">VII.</span>Ready for Your Next Living-Room Cut &amp; Open Choices</h2>
+      <span class="sec-kicker">All new fixes are now default-on in bench_visual_servo_cut.py</span>
+    </div>
+
+    <div class="card">
+      <h3>Default-On Production Bench Command (Jetson Orin Nano)</h3>
+      <p>
+        Gravity compensation (<code>gravity_comp_6v_v23_p32.json</code>), temporary RAM <code>P=32, D=8, I=0</code>, continuous-time Ruckig feed-forward (<code>--streamer-ff</code>), and safe overhead cool park (<code>--cool-park</code>) are all enabled by default. You can opt out of any layer individually with <code>--no-gravity-comp</code>, <code>--no-arm-pid-tune</code>, <code>--no-streamer-ff</code>, or <code>--no-cool-park</code>.
+      </p>
+      <pre class="cmd">ssh jetson-nano "cd ~/brackenBasher &amp;&amp; python3 tools/bench_visual_servo_cut.py \
+  --mapping-file /home/sam/bb_mapping_v23.json \
+  --motion traj --cool-park"</pre>
+    </div>
+
+    <div class="callout clay">
+      <h4>Two Open Choices Still Waiting for Your Word (Untouched Today)</h4>
+      <p style="margin:0 0 6px;">
+        <strong>1. <code>B4</code> Studio Video Shots:</strong> Still waiting on whether you want to open <code>/browser</code> (free 10,000/month Google Flow credits) or give explicit OK to bill Vertex Veo 3.1 against your expiring <code>$300</code> Google Cloud welcome credits (<code>B4=vertex-veo</code>).
+      </p>
+      <p style="margin:0;">
+        <strong>2. Hardware Design-Version Lock:</strong> Ready whenever you want to create <code>hardware/spec.yaml</code> + <code>decisions.yaml</code> + automated drift checks and regenerate the plywood build sheet to match your updated chassis shape (your in-progress <code>cad/viewer/</code> edits were left completely untouched).
+      </p>
+    </div>
+  </section>
+
+  <!-- SECTION 8: GLOSSARY -->
+  <section id="glossary">
+    <div class="sec-head">
+      <h2><span class="sec-num">VIII.</span>Plain-English Glossary</h2>
+      <span class="sec-kicker">Every technical term spelled out</span>
+    </div>
+
+    <dl class="glossary">
+      <div class="gloss-item">
+        <dt>RMSE (Root-Mean-Square Error)</dt>
+        <dd>A single average measure of how far the real cutter height sat from the target height, penalising large dips more heavily than tiny wiggles.</dd>
+      </div>
+      <div class="gloss-item">
+        <dt>PID Gains (P, I, D)</dt>
+        <dd>The three tuning dials inside each servo motor: <strong>P</strong> (proportional stiffness — how hard it pushes back), <strong>D</strong> (derivative damping — resists wobble), and <strong>I</strong> (integral — kept at 0 so it never winds up against a hard stop).</dd>
+      </div>
+      <div class="gloss-item">
+        <dt>Gravity Feed-Forward</dt>
+        <dd>Pre-emptively nudging the target angle slightly upward based on calculated joint torque and live battery voltage so the arm lands right on height instead of sagging first.</dd>
+      </div>
+      <div class="gloss-item">
+        <dt>RAM vs EEPROM Servo Lock</dt>
+        <dd>Setting <code>Lock = 1</code> protects the servo’s permanent factory memory (EEPROM) so our stiffer <code>P=32, D=8</code> gains only live in temporary memory (RAM) and vanish cleanly on exit or power-off.</dd>
+      </div>
+      <div class="gloss-item">
+        <dt>Ruckig Jerk-Limited Motion Planner</dt>
+        <dd>The real-time trajectory layer that turns 15 Hz target updates into smooth 50 Hz joint commands that obey strict speed, acceleration, and jerk limits.</dd>
+      </div>
+      <div class="gloss-item">
+        <dt>5-Fold Cross-Validation &amp; F1 Score</dt>
+        <dd>Cross-validation tests our 26-pose gravity fit on poses it never trained on (proving it generalises). F1 score balances vision precision (few false alarms) and recall (finding real stalks).</dd>
+      </div>
+    </dl>
+  </section>
+
+  <footer>
+    <span>Crozier No. 1 · Field Monograph · Mark after Karl Blossfeldt (1928) · Paper grain after William Smith (1815)</span>
+    <span>Commit <code>0115feb</code> · Generated 8 December 2026</span>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    const btn = document.getElementById("themeBtn");
+    const root = document.documentElement;
+    btn.addEventListener("click", function () {
+      const isPrint = root.getAttribute("data-theme") === "print";
+      root.setAttribute("data-theme", isPrint ? "paper" : "print");
+      btn.textContent = isPrint ? "Switch to Print Mode" : "Switch to Paper Mode";
+    });
+
+    const buttons = document.querySelectorAll(".fbtn");
+    const rows = document.querySelectorAll("#ablationTable tbody tr");
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        buttons.forEach(function (x) { x.classList.remove("active"); });
+        b.classList.add("active");
+        const f = b.getAttribute("data-filter");
+        rows.forEach(function (r) {
+          const groups = (r.getAttribute("data-groups") || "").split(" ");
+          r.style.display = groups.indexOf(f) !== -1 ? "" : "none";
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

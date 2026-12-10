@@ -1,0 +1,131 @@
+{
+  "project": "Crozier",
+  "location": "St Briavels, Gloucestershire \u00b7 Wye Valley",
+  "publicMode": true,
+  "editions": [
+    {
+      "id": "crozier_ecological_impact_wye_valley",
+      "title": "Crozier Ecological Impact Report \u2014 St Briavels, Wye Valley",
+      "subtitle": "Herbicide-free bracken control & native woodland wildflower recovery",
+      "date": "2026-12-06",
+      "category": "Ecology & Field Trial",
+      "filename": "crozier_ecological_impact_wye_valley.html",
+      "url": "assets/showcase/editions/crozier_ecological_impact_wye_valley.html"
+    },
+    {
+      "id": "st_briavels_trial_plan_2027",
+      "title": "St Briavels Field Mission & Spring 2027 Trial Plan",
+      "subtitle": "Slope navigation, cutting schedules, and meadow recovery plan",
+      "date": "2026-12-05",
+      "category": "Field Ops",
+      "filename": "st_briavels_trial_plan_2027.html",
+      "url": "assets/showcase/editions/st_briavels_trial_plan_2027.html"
+    },
+    {
+      "id": "the_crozier_depth_and_slam_edition",
+      "title": "The Crozier \u2014 Depth Sensing & Visual SLAM Special Edition",
+      "subtitle": "Monocular depth and on-board localisation on Jetson Orin Nano",
+      "date": "2026-12-07",
+      "category": "Perception & Vision",
+      "filename": "the_crozier_depth_and_slam_edition.html",
+      "url": "assets/showcase/editions/the_crozier_depth_and_slam_edition.html"
+    },
+    {
+      "id": "crozier_camera_audit",
+      "title": "Wrist Camera & Base Camera Engineering Audit",
+      "subtitle": "Comparing close-range wrist optics for bracken-stipe detection",
+      "date": "2026-12-08",
+      "category": "Hardware & Optics",
+      "filename": "crozier_camera_audit.html",
+      "url": "assets/showcase/editions/crozier_camera_audit.html"
+    },
+    {
+      "id": "crozier_arm_gravity_comp",
+      "title": "The Tuesday Bench Report \u2014 Six-Volt Arm Gravity Compensation",
+      "subtitle": "Eliminating SO-101 arm droop and retract bounce in celery trials",
+      "date": "2026-12-08",
+      "category": "Robotics Control",
+      "filename": "crozier_arm_gravity_comp.html",
+      "url": "assets/showcase/editions/crozier_arm_gravity_comp.html"
+    },
+    {
+      "id": "crozier_anvil_hook_study",
+      "title": "Anvil-Top Backstop & Cutter Hook Mechanical Study",
+      "subtitle": "Shear geometry for fibrous bracken stems without jamming",
+      "date": "2026-12-01",
+      "category": "Mechanical CAD",
+      "filename": "crozier_anvil_hook_study.html",
+      "url": "assets/showcase/editions/crozier_anvil_hook_study.html"
+    }
+  ],
+  "videos": [
+    {
+      "id": "crozier-run69-livecut",
+      "title": "Crozier SO-101 Arm & Cutter v2.3 \u2014 Live Bench Celery Cut (Run #69)",
+      "caption": "Autonomous vision-guided approach and clean mechanical cut on the benchtop rig.",
+      "url": "assets/showcase/crozier_run69_livecut.mp4",
+      "poster": "assets/art/plate_04_crozier_chassis_elevation.jpg"
+    }
+  ],
+  "audio": [
+    {
+      "id": "tour-gallery",
+      "title": "Guided Tour \u00b7 1. The Botanical Gallery",
+      "url": "assets/audio/tour/tour_01_gallery.mp3"
+    },
+    {
+      "id": "tour-studio",
+      "title": "Guided Tour \u00b7 2. Foundry Studio",
+      "url": "assets/audio/tour/tour_02_studio.mp3"
+    },
+    {
+      "id": "tour-fab",
+      "title": "Guided Tour \u00b7 3. The Fabrication Bay",
+      "url": "assets/audio/tour/tour_03_fab.mp3"
+    },
+    {
+      "id": "tour-garden",
+      "title": "Guided Tour \u00b7 4. Wye Valley Meadow Terrace",
+      "url": "assets/audio/tour/tour_04_garden.mp3"
+    },
+    {
+      "id": "tour-library",
+      "title": "Guided Tour \u00b7 5. The Crozier Library",
+      "url": "assets/audio/tour/tour_05_library.mp3"
+    },
+    {
+      "id": "tour-snug",
+      "title": "Guided Tour \u00b7 6. Walnut Screening Snug",
+      "url": "assets/audio/tour/tour_06_snug.mp3"
+    }
+  ],
+  "models": [
+    {
+      "id": "crozier-no1",
+      "title": "Crozier No. 1 (Full Autonomous Rover CAD)",
+      "url": "assets/models/crozier_cad/crozier_no1_system.glb"
+    },
+    {
+      "id": "cutter-v23",
+      "title": "Cutter Head v2.3 Ramp Assembly",
+      "url": "assets/models/crozier_cad/cutter_v23_ramp_full.glb"
+    },
+    {
+      "id": "plywood-mule",
+      "title": "Plywood Drive-Mule Prototype",
+      "url": "assets/models/crozier_cad/crozier_plywood_mule.glb"
+    },
+    {
+      "id": "arbiter-pcb",
+      "title": "Arbiter Safety & Motor Control PCB",
+      "url": "assets/models/crozier_cad/bb_arbiter_pcb.glb"
+    }
+  ],
+  "tv": {
+    "src": "assets/showcase/crozier_run69_livecut.mp4",
+    "title": "Crozier SO-101 Arm & Cutter v2.3 \u2014 Live Bench Celery Cut (Run #69)",
+    "caption": "Autonomous vision-guided approach and clean mechanical cut on the benchtop rig.",
+    "playing": true,
+    "muted": true
+  }
+}
