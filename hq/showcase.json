@@ -60,11 +60,11 @@
   ],
   "videos": [
     {
-      "id": "crozier-run69-livecut",
-      "title": "Crozier SO-101 Arm & Cutter v2.3 \u2014 Live Bench Celery Cut (Run #69)",
-      "caption": "Autonomous vision-guided approach and clean mechanical cut on the benchtop rig.",
-      "url": "assets/showcase/crozier_run69_livecut.mp4",
-      "poster": "assets/art/plate_04_crozier_chassis_elevation.jpg"
+      "id": "crozier-run78-living-room",
+      "title": "Crozier SO-101 Arm & Cutter v2.3 \u2014 Live Living-Room Celery Trial (Run #78)",
+      "caption": "Autonomous vision-guided celery cuts on the benchtop rig, with sped-up approaches between stems.",
+      "url": "assets/showcase/crozier_run78_living_room.mp4",
+      "poster": "assets/showcase/run78_living_room_poster.jpg"
     }
   ],
   "audio": [
@@ -122,9 +122,9 @@
     }
   ],
   "tv": {
-    "src": "assets/showcase/crozier_run69_livecut.mp4",
-    "title": "Crozier SO-101 Arm & Cutter v2.3 \u2014 Live Bench Celery Cut (Run #69)",
-    "caption": "Autonomous vision-guided approach and clean mechanical cut on the benchtop rig.",
+    "src": "assets/showcase/crozier_run78_living_room.mp4",
+    "title": "Crozier SO-101 Arm & Cutter v2.3 \u2014 Live Living-Room Celery Trial (Run #78)",
+    "caption": "Autonomous vision-guided celery cuts on the benchtop rig, with sped-up approaches between stems.",
     "playing": true,
     "muted": true
   }

@@ -638,7 +638,7 @@
       playing: false,
       speed: 1.0,
       showGhost: true,
-      camSource: "wrist", // "wrist" | "tripod"
+      camSource: "tripod", // "tripod" | "wrist" (prefer tripod camera view when available!)
       lastFrameTs: 0,
       playTimeS: 0,
       loading: false,
@@ -989,9 +989,22 @@
       }
     }
 
+    function isPublicBenchMode() {
+      return Boolean(
+        window.CROZIER_PUBLIC_MODE ||
+          (typeof document !== "undefined" && document.body && document.body.classList.contains("public-mode")) ||
+          (window.CrozierHQ && typeof window.CrozierHQ.isPublicMode === "function" && window.CrozierHQ.isPublicMode())
+      );
+    }
+
+    function getBenchRunsBase() {
+      return isPublicBenchMode() ? "./assets/showcase/bench_runs" : "/media/crozier/bench_runs";
+    }
+
     function syncVideoSource() {
       if (!videoEl || !state.runMeta) return;
       const runTag = `run_${String(state.runId).padStart(4, "0")}`;
+      const base = getBenchRunsBase();
       const hasWrist = Boolean(state.runMeta.has_wrist_hud_mp4);
       const hasTripod = Boolean(state.runMeta.has_tripod_mp4);
       if (state.camSource === "wrist" && !hasWrist && hasTripod) state.camSource = "tripod";
@@ -999,11 +1012,11 @@
 
       const url =
         state.camSource === "tripod" && hasTripod
-          ? `/media/crozier/bench_runs/${runTag}/tripod.mp4`
+          ? `${base}/${runTag}/tripod.mp4`
           : hasWrist
-          ? `/media/crozier/bench_runs/${runTag}/wrist_hud.mp4`
+          ? `${base}/${runTag}/wrist_hud.mp4`
           : hasTripod
-          ? `/media/crozier/bench_runs/${runTag}/tripod.mp4`
+          ? `${base}/${runTag}/tripod.mp4`
           : "";
 
       const noVid = hostMedia && hostMedia.querySelector("#bt-no-video");
@@ -1058,10 +1071,11 @@
       if (statusEl) statusEl.textContent = `Loading run_${String(state.runId).padStart(4, "0")}/ticks.jsonl…`;
 
       const runTag = `run_${String(state.runId).padStart(4, "0")}`;
+      const base = getBenchRunsBase();
       try {
         const [ticksRes, runJson] = await Promise.all([
-          fetch(`/media/crozier/bench_runs/${runTag}/ticks.jsonl`),
-          fetch(`/media/crozier/bench_runs/${runTag}/run.json`)
+          fetch(`${base}/${runTag}/ticks.jsonl`),
+          fetch(`${base}/${runTag}/run.json`)
             .then((r) => (r.ok ? r.json() : null))
             .catch(() => null),
         ]);
@@ -1082,7 +1096,9 @@
         if (hostCaption && active && myToken === loadToken) {
           const note = state.runMeta.pre_note ? ` · ${state.runMeta.pre_note}` : "";
           const stemNote = stemActors.length ? ` · ${stemActors.length} physical stem${stemActors.length === 1 ? "" : "s"}` : "";
-          hostCaption.textContent = `Run #${state.runId} (${state.ticks.length} real 50 Hz ticks${stemNote}${note}) · Xbox: A Play · D-pad ±1/±10 ticks · LB/RB Events · LS Scrub · RS Orbit · R3 Ghost · X Tick→agy · Y Split`;
+          hostCaption.textContent = isPublicBenchMode()
+            ? `Run #${state.runId} (${state.ticks.length} real 50 Hz ticks${stemNote}) · Synced Tripod & Wrist Camera Replay · Drag to orbit · Toggle Cam: Tripod / Wrist HUD`
+            : `Run #${state.runId} (${state.ticks.length} real 50 Hz ticks${stemNote}${note}) · Xbox: A Play · D-pad ±1/±10 ticks · LB/RB Events · LS Scrub · RS Orbit · R3 Ghost · X Tick→agy · Y Split`;
         }
       } catch (err) {
         if (!active || myToken !== loadToken) return;
@@ -1129,8 +1145,8 @@
           }
           <button type="button" class="pill-action" id="bt-speed-btn">${esc(state.speed)}×</button>
           <button type="button" class="pill-action${state.showGhost ? " is-primary" : ""}" id="bt-ghost-btn">Cmd Ghost</button>
-          <button type="button" class="pill-action" id="bt-send-btn"><span class="gp-badge gp-x">X</span> Tick→agy</button>
-          <button type="button" class="pill-action${isSplit ? " is-primary" : ""}" id="bt-split-btn"><span class="gp-badge gp-y">Y</span> Split<span class="kb-only-hint"> [S]</span></button>
+          ${isPublicBenchMode() ? "" : '<button type="button" class="pill-action" id="bt-send-btn"><span class="gp-badge gp-x">X</span> Tick→agy</button>'}
+          ${isPublicBenchMode() ? "" : `<button type="button" class="pill-action${isSplit ? " is-primary" : ""}" id="bt-split-btn"><span class="gp-badge gp-y">Y</span> Split<span class="kb-only-hint"> [S]</span></button>`}
           <button type="button" class="pill-action is-primary" id="bt-close-btn"><span class="gp-badge gp-b">B</span> Close</button>
         </div>
       `;
@@ -1540,7 +1556,7 @@
         animate();
 
         // Fetch real runs_index.jsonl and load the requested or latest telemetry run
-        fetch("/media/crozier/bench_runs/runs_index.jsonl")
+        fetch(`${getBenchRunsBase()}/runs_index.jsonl`)
           .then((r) => (r.ok ? r.text() : ""))
           .then((txt) => {
             if (!active || openToken !== loadToken) return;

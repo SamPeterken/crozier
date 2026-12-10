@@ -317,9 +317,9 @@
     ctx.fillStyle = "#5eead4";
     ctx.font = "700 14px monospace";
     ctx.textAlign = "left";
-    ctx.fillText("WRIST HUD · 640×480", 28, 90);
+    ctx.fillText("TRIPOD CAM · RUN #78", 28, 90);
     ctx.fillStyle = "#f5f0e4";
-    ctx.fillText("STEM S2 · LOCK 48 mm", 28, 314);
+    ctx.fillText("LIVE BENCH CUT · 1080p", 28, 314);
 
     // Right panel: 6-DOF Joint Trace (Measured Ochre vs Commanded Cyanotype Ghost)
     ctx.fillStyle = "#102235";
@@ -394,6 +394,42 @@
 
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
+
+    // Upgrade left monitor inset with real Run #78 Tripod Camera frame once loaded
+    try {
+      const tripodImg = new Image();
+      tripodImg.crossOrigin = "anonymous";
+      tripodImg.onload = () => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(19, 69, 248, 256);
+        ctx.clip();
+        ctx.drawImage(tripodImg, 19, 69, 248, 256);
+        const topGrad = ctx.createLinearGradient(0, 69, 0, 108);
+        topGrad.addColorStop(0, "rgba(10, 20, 30, 0.82)");
+        topGrad.addColorStop(1, "rgba(10, 20, 30, 0)");
+        ctx.fillStyle = topGrad;
+        ctx.fillRect(19, 69, 248, 39);
+        const botGrad = ctx.createLinearGradient(0, 290, 0, 325);
+        botGrad.addColorStop(0, "rgba(10, 20, 30, 0)");
+        botGrad.addColorStop(1, "rgba(10, 20, 30, 0.86)");
+        ctx.fillStyle = botGrad;
+        ctx.fillRect(19, 290, 248, 35);
+        ctx.fillStyle = "#5eead4";
+        ctx.font = "700 13px monospace";
+        ctx.textAlign = "left";
+        ctx.fillText("TRIPOD CAM · RUN #78", 28, 89);
+        ctx.fillStyle = "#f5f0e4";
+        ctx.fillText("SO-101 · CELERY BENCH", 28, 315);
+        ctx.restore();
+        ctx.strokeStyle = "rgba(94, 234, 212, 0.55)";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(18, 68, 250, 258);
+        tex.needsUpdate = true;
+      };
+      tripodImg.src = "./assets/art/celery_tripod_monitor.jpg";
+    } catch (_) {}
+
     return tex;
   }
 

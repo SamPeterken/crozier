@@ -1,0 +1,268 @@
+{
+  "cuts": [
+    {
+      "cut_idx": 1,
+      "y_mm": 170.0,
+      "phase": "DONE",
+      "pinch_detected": true,
+      "backout_count": 0,
+      "bump_retry_count": 0,
+      "aborted": false,
+      "abort_reason": "",
+      "status": "PINCH_RELEASED (retract stopped cleanly at x=473.4mm >= floor 455mm)",
+      "target_xyz_mm": [
+        509.64,
+        186.91,
+        78.0
+      ],
+      "jaw_cmd": 95.5,
+      "temps_c": {
+        "shoulder_pan": 21.0,
+        "shoulder_lift": 21.0,
+        "elbow_flex": 37.0,
+        "wrist_flex": 21.0,
+        "wrist_roll": 20.0,
+        "gripper": 21.0
+      },
+      "midstroke_verdict": {
+        "verdict": "likely_stem_cut",
+        "confidence": 0.9375,
+        "mid_peak_load_pct": 100.0,
+        "mid_peak_current_ma": 312.0,
+        "end_jaw_pos": 7.75,
+        "reason": "midstroke_shear_pulse(peak_load=100.0%, peak_cur=312mA, n=3)"
+      },
+      "telemetry": {
+        "bulk_reads": 144,
+        "bulk_ms_p50": 1.82,
+        "peak_load_pct": {
+          "shoulder_pan": 7.2,
+          "shoulder_lift": 36.8,
+          "elbow_flex": 34.0,
+          "wrist_flex": 12.4,
+          "wrist_roll": 3.6,
+          "gripper": 100.0
+        },
+        "peak_current_ma": {
+          "shoulder_pan": 13.0,
+          "shoulder_lift": 364.0,
+          "elbow_flex": 292.5,
+          "wrist_flex": 39.0,
+          "wrist_roll": 6.5,
+          "gripper": 377.0
+        },
+        "peak_temp_c": {
+          "shoulder_pan": 22.0,
+          "shoulder_lift": 21.0,
+          "elbow_flex": 37.0,
+          "wrist_flex": 21.0,
+          "wrist_roll": 21.0,
+          "gripper": 21.0
+        },
+        "min_voltage_v": 4.8,
+        "snag_tripped": false,
+        "snag_reason": ""
+      },
+      "tactile_touch_events": []
+    },
+    {
+      "cut_idx": 2,
+      "y_mm": 170.0,
+      "phase": "ABORT",
+      "pinch_detected": false,
+      "backout_count": 0,
+      "bump_retry_count": 0,
+      "aborted": true,
+      "abort_reason": "throat_not_occupied_no_air_cut(left_pinch,m=-0.07)",
+      "status": "ABORT: throat_not_occupied_no_air_cut(left_pinch,m=-0.07) (jaw held at 95.5)",
+      "target_xyz_mm": [
+        544.52,
+        -30.36,
+        78.0
+      ],
+      "jaw_cmd": 95.5,
+      "temps_c": {
+        "shoulder_pan": 21.5,
+        "shoulder_lift": 21.0,
+        "elbow_flex": 37.0,
+        "wrist_flex": 21.0,
+        "wrist_roll": 20.0,
+        "gripper": 21.0
+      },
+      "midstroke_verdict": null,
+      "telemetry": {
+        "bulk_reads": 122,
+        "bulk_ms_p50": 1.83,
+        "peak_load_pct": {
+          "shoulder_pan": 9.2,
+          "shoulder_lift": 32.0,
+          "elbow_flex": 20.0,
+          "wrist_flex": 14.0,
+          "wrist_roll": 4.4,
+          "gripper": 30.0
+        },
+        "peak_current_ma": {
+          "shoulder_pan": 13.0,
+          "shoulder_lift": 364.0,
+          "elbow_flex": 104.0,
+          "wrist_flex": 32.5,
+          "wrist_roll": 6.5,
+          "gripper": 58.5
+        },
+        "peak_temp_c": {
+          "shoulder_pan": 22.0,
+          "shoulder_lift": 21.0,
+          "elbow_flex": 37.0,
+          "wrist_flex": 21.0,
+          "wrist_roll": 20.0,
+          "gripper": 21.0
+        },
+        "min_voltage_v": 5.8,
+        "snag_tripped": false,
+        "snag_reason": ""
+      },
+      "tactile_touch_events": []
+    },
+    {
+      "cut_idx": 3,
+      "y_mm": 85.0,
+      "phase": "ABORT",
+      "pinch_detected": false,
+      "backout_count": 0,
+      "bump_retry_count": 0,
+      "aborted": true,
+      "abort_reason": "throat_not_occupied_no_air_cut(outside,m=-0.26)",
+      "status": "ABORT: throat_not_occupied_no_air_cut(outside,m=-0.26) (jaw held at 95.5)",
+      "target_xyz_mm": [
+        543.63,
+        -23.09,
+        78.0
+      ],
+      "jaw_cmd": 95.5,
+      "temps_c": {
+        "shoulder_pan": 22.0,
+        "shoulder_lift": 21.0,
+        "elbow_flex": 37.0,
+        "wrist_flex": 21.0,
+        "wrist_roll": 20.0,
+        "gripper": 21.0
+      },
+      "midstroke_verdict": null,
+      "telemetry": {
+        "bulk_reads": 123,
+        "bulk_ms_p50": 1.84,
+        "peak_load_pct": {
+          "shoulder_pan": 8.4,
+          "shoulder_lift": 31.6,
+          "elbow_flex": 25.2,
+          "wrist_flex": 14.4,
+          "wrist_roll": 3.2,
+          "gripper": 30.0
+        },
+        "peak_current_ma": {
+          "shoulder_pan": 13.0,
+          "shoulder_lift": 299.0,
+          "elbow_flex": 182.0,
+          "wrist_flex": 39.0,
+          "wrist_roll": 6.5,
+          "gripper": 65.0
+        },
+        "peak_temp_c": {
+          "shoulder_pan": 22.0,
+          "shoulder_lift": 21.0,
+          "elbow_flex": 37.0,
+          "wrist_flex": 23.0,
+          "wrist_roll": 20.0,
+          "gripper": 21.0
+        },
+        "min_voltage_v": 5.5,
+        "snag_tripped": false,
+        "snag_reason": ""
+      },
+      "tactile_touch_events": []
+    },
+    {
+      "cut_idx": 4,
+      "y_mm": 35.0,
+      "phase": "DONE",
+      "pinch_detected": true,
+      "backout_count": 0,
+      "bump_retry_count": 0,
+      "aborted": false,
+      "abort_reason": "",
+      "status": "PINCH_RELEASED (retract stopped cleanly at x=530.1mm >= floor 455mm)",
+      "target_xyz_mm": [
+        615.45,
+        -20.47,
+        78.0
+      ],
+      "jaw_cmd": 95.5,
+      "temps_c": {
+        "shoulder_pan": 22.0,
+        "shoulder_lift": 21.0,
+        "elbow_flex": 37.0,
+        "wrist_flex": 21.0,
+        "wrist_roll": 20.0,
+        "gripper": 21.0
+      },
+      "midstroke_verdict": {
+        "verdict": "likely_stem_cut",
+        "confidence": 1.0,
+        "mid_peak_load_pct": 100.0,
+        "mid_peak_current_ma": 520.0,
+        "end_jaw_pos": 7.63,
+        "reason": "midstroke_shear_pulse(peak_load=100.0%, peak_cur=520mA, n=6)"
+      },
+      "telemetry": {
+        "bulk_reads": 153,
+        "bulk_ms_p50": 1.84,
+        "peak_load_pct": {
+          "shoulder_pan": 8.8,
+          "shoulder_lift": 32.8,
+          "elbow_flex": 40.8,
+          "wrist_flex": 12.4,
+          "wrist_roll": 4.8,
+          "gripper": 100.0
+        },
+        "peak_current_ma": {
+          "shoulder_pan": 13.0,
+          "shoulder_lift": 357.5,
+          "elbow_flex": 396.5,
+          "wrist_flex": 45.5,
+          "wrist_roll": 6.5,
+          "gripper": 520.0
+        },
+        "peak_temp_c": {
+          "shoulder_pan": 22.0,
+          "shoulder_lift": 22.0,
+          "elbow_flex": 37.0,
+          "wrist_flex": 22.0,
+          "wrist_roll": 20.0,
+          "gripper": 22.0
+        },
+        "min_voltage_v": 5.6,
+        "snag_tripped": false,
+        "snag_reason": ""
+      },
+      "tactile_touch_events": [
+        {
+          "t_s": 67787.259670841,
+          "x_mm": 577.08,
+          "elbow_drop_6v": 6.24,
+          "axial_delta_6v": 5.97,
+          "load_pan_6v": -3.41,
+          "vnorm": 0.967
+        },
+        {
+          "t_s": 67787.359744687,
+          "x_mm": 577.08,
+          "elbow_drop_6v": 6.24,
+          "axial_delta_6v": 6.35,
+          "load_pan_6v": -4.95,
+          "vnorm": 0.967
+        }
+      ]
+    }
+  ],
+  "elapsed_s": 138.72
+}
